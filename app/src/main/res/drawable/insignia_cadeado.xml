@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gerado por ferramentas/insignias/gerar.py; selo de "a conquistar", no canto da insígnia -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:pathData="M2.00 24.00 a22.00 22.00 0 1 0 44.00 0 a22.00 22.00 0 1 0 -44.00 0 Z" android:fillColor="#FF141A33" />
+    <path android:pathData="M2.00 24.00 a22.00 22.00 0 1 0 44.00 0 a22.00 22.00 0 1 0 -44.00 0 Z" android:strokeColor="#FFF2F4FF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M17 23 V18.5 C17 10.5 31 10.5 31 18.5 V23" android:strokeColor="#FFF2F4FF" android:strokeWidth="3.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M13.5 22 H34.5 V36.5 H13.5 Z M21.60 28.00 a2.40 2.40 0 1 0 4.80 0 a2.40 2.40 0 1 0 -4.80 0 Z" android:fillColor="#FFF2F4FF" android:fillType="evenOdd" />
+</vector>

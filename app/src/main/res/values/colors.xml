@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- paleta do mockup: azul-noite, cartões um pouco mais claros, laranja e azul-claro de destaque -->
+    <color name="fundo">#141A33</color>
+    <color name="cartao">#1E2648</color>
+    <color name="cartao_claro">#273160</color>
+    <color name="borda">#2E3A6E</color>
+    <color name="texto">#F2F4FF</color>
+    <color name="texto_suave">#A3ABD1</color>
+    <color name="laranja">#F7A928</color>
+    <color name="laranja_texto">#1A1300</color>
+    <color name="azul">#4FC3F7</color>
+    <color name="trilho">#323D70</color>
+    <color name="selecionada_fundo">#24346B</color>
+    <color name="selecionada_borda">#4FC3F7</color>
+    <color name="certa_fundo">#173A2C</color>
+    <color name="certa_borda">#5BD48A</color>
+    <color name="errada_fundo">#3D2A1A</color>
+    <color name="errada_borda">#F7A928</color>
+    <color name="icone_fundo">#141A33</color>
+    <!-- Ágora: as duas duplas do duelo -->
+    <color name="dupla1">#4FC3F7</color>
+    <color name="dupla2">#F7A928</color>
+</resources>

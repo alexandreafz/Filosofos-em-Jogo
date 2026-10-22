@@ -1,0 +1,78 @@
+chave,valor1,valor2,valor3
+versao,1,,
+codigo,0000000056,,
+banco_gid,1021,,
+progresso_gid,1022,,
+form_questoes,https://docs.google.com/forms/d/e/1FAIpQLFORM3/viewform,,
+form_resultados,https://docs.google.com/forms/d/e/1FAIpQLFORM31/formResponse,,
+rodadas,6,,
+nova_tentativa,50,,
+repetida,50,,
+agora_livre,não,,
+duplas,25,,
+turma,1º A,,
+turma,1º B,,
+turma,2º A,,
+turma,2º B,,
+turma,3º A,,
+turma,3º B,,
+turma,3º C,,
+pontos_nivel,1,40,
+pontos_nivel,2,60,
+pontos_nivel,3,80,
+patente,Curioso,1,
+patente,Aprendiz,150,
+patente,Avançado,350,
+patente,Mestre,600,
+trilha,Kant,Dever e autonomia,
+conceito,Kant,Imperativo categórico,Ordem moral incondicional da razão: age só segundo a máxima que possas querer que se torne lei universal.
+conceito,Kant,Dever e inclinação,"A ação tem valor moral quando é feita por dever, e não só conforme ao dever ou movida por desejo e interesse (inclinação)."
+conceito,Kant,Autonomia,"A vontade dá a si mesma a lei moral pela razão. Heteronomia é agir por leis vindas de fora: desejo, medo, recompensa, opinião alheia."
+conceito,Kant,Dignidade da pessoa,"Pessoas são fins em si mesmas e nunca podem ser tratadas apenas como meios. O que tem preço pode ser trocado; o que tem dignidade, não."
+conceito,Kant,Esclarecimento,"Saída do ser humano da menoridade pela qual ele próprio é responsável. Lema: ""Ousa saber! Tem coragem de servir-te do teu próprio entendimento""."
+trilha,Rousseau,Vontade geral,
+conceito,Rousseau,Estado de natureza,"Condição hipotética anterior à sociedade, em que o ser humano é livre, autossuficiente e movido pelo amor de si e pela piedade."
+conceito,Rousseau,Desigualdade,"A desigualdade natural (força, idade) é pequena; a desigualdade moral ou política nasce com a propriedade privada e as convenções sociais."
+conceito,Rousseau,Contrato social,"Pacto em que cada um se une a todos, mas obedece apenas a si mesmo e permanece tão livre quanto antes."
+conceito,Rousseau,Vontade geral,"Vontade do corpo político voltada ao bem comum. Não é a soma das vontades particulares, que Rousseau chama de vontade de todos."
+conceito,Rousseau,Soberania popular,"A soberania pertence ao povo, é inalienável e indivisível; não pode ser representada, só exercida."
+trilha,Byung-Chul Han,Sociedade do cansaço,
+conceito,Byung-Chul Han,Sociedade do cansaço,"O excesso de desempenho e de positividade produz esgotamento: depressão, burnout e déficit de atenção são as doenças típicas do século XXI."
+conceito,Byung-Chul Han,Sociedade do desempenho,"Passagem da sociedade disciplinar (""você deve"") para a do desempenho (""você pode""), em que cada um é empresário de si mesmo."
+conceito,Byung-Chul Han,Autoexploração,O sujeito do desempenho explora a si mesmo acreditando ser livre: agressor e vítima são a mesma pessoa.
+conceito,Byung-Chul Han,Excesso de positividade,"Mais do que proibições, o que adoece hoje é o excesso de estímulos, informações, metas e possibilidades."
+conceito,Byung-Chul Han,Sociedade da transparência,"A exigência de tudo expor e tornar visível elimina a distância, o mistério e o espaço do outro."
+trilha,Sartre,Existencialismo,
+conceito,Sartre,Liberdade,Estamos condenados a ser livres.
+conceito,Sartre,Má-fé,Fingir para si mesmo que não é livre.
+conceito,Sartre,Angústia,A consciência da própria liberdade.
+campo_questoes,turma,entry.500004,
+campo_questoes,dupla,entry.500005,
+campo_questoes,trilha,entry.500006,
+campo_questoes,conceito:Kant,entry.500008,
+campo_questoes,conceito:Rousseau,entry.500010,
+campo_questoes,conceito:Marx,entry.500012,
+campo_questoes,conceito:Byung-Chul Han,entry.500014,
+campo_questoes,conceito:Sartre,entry.500063,
+campo_resultados,codigo,entry.500032,
+campo_resultados,turma,entry.500033,
+campo_resultados,dupla,entry.500034,
+campo_resultados,trilha,entry.500035,
+campo_resultados,acertos,entry.500036,
+campo_resultados,acertos_nova,entry.500037,
+campo_resultados,erros,entry.500038,
+campo_resultados,pontos_sessao,entry.500039,
+campo_resultados,pontos_trilha,entry.500040,
+campo_resultados,patente,entry.500041,
+campo_resultados,conceitos,entry.500042,
+campo_resultados,respondidas,entry.500043,
+campo_resultados,erradas,entry.500044,
+campo_resultados,versao,entry.500045,
+cartas_gid,1023,,
+confrontos_gid,1024,,
+sinteses_gid,1025,,
+form_confrontos,https://docs.google.com/forms/d/e/1FAIpQLFORM47/viewform,,
+campo_confrontos,turma,entry.500048,
+campo_confrontos,dupla,entry.500049,
+campo_confrontos,de,entry.500050,
+campo_confrontos,para,entry.500051,

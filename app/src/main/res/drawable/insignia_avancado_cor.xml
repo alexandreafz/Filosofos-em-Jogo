@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gerado por ferramentas/insignias/gerar.py; insígnia conquistada, já com o disco e as cores -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:pathData="M0.60 24.00 a23.40 23.40 0 1 0 46.80 0 a23.40 23.40 0 1 0 -46.80 0 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="8" android:startY="4" android:endX="40" android:endY="44"><item android:offset="0" android:color="#FFDCE2EC"/><item android:offset="0.5" android:color="#FF6F7A8E"/><item android:offset="1" android:color="#FFDCE2EC"/></gradient></aapt:attr></path>
+    <path android:pathData="M3.40 24.00 a20.60 20.60 0 1 0 41.20 0 a20.60 20.60 0 1 0 -41.20 0 Z"><aapt:attr name="android:fillColor"><gradient android:type="radial" android:centerX="17" android:centerY="14" android:gradientRadius="30"><item android:offset="0" android:color="#FFF4F6FA"/><item android:offset="0.55" android:color="#FFA9B3C4"/><item android:offset="1" android:color="#FF6F7A8E"/></gradient></aapt:attr></path>
+    <path android:pathData="M3.40 24.00 a20.60 20.60 0 1 0 41.20 0 a20.60 20.60 0 1 0 -41.20 0 Z" android:strokeColor="#FFF4F6FA" android:strokeWidth="0.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <group android:pivotX="24" android:pivotY="24" android:scaleX="0.7" android:scaleY="0.7" android:translateY="0">
+        <path android:pathData="M24 4.4 C27.2 8.6 31.6 11.6 31.6 16.9 C31.6 20.7 28.4 23.2 24 23.2 C19.6 23.2 16.4 20.7 16.4 16.9 C16.4 13.3 18.7 11 20.6 8.9 C20.6 12 21.8 13.7 23.4 14.3 C22.7 10.6 23 7.6 24 4.4 Z M24 13.8 C25.7 15.9 27.1 17.3 27.1 19 C27.1 20.6 25.8 21.5 24 21.5 C22.2 21.5 20.9 20.6 20.9 19 C20.9 17.3 22.3 15.9 24 13.8 Z" android:fillColor="#FF1E2648" android:fillType="evenOdd" />
+        <path android:pathData="M16.2 24.6 H31.8 L29.6 28.8 H18.4 Z" android:fillColor="#FF1E2648" />
+        <path android:pathData="M19.8 29.8 H28.2 L25.7 43.2 H22.3 Z" android:fillColor="#FF1E2648" />
+    </group>
+</vector>

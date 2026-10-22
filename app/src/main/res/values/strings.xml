@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Filósofos em Jogo</string>
+    <!-- ID da planilha pública "Filósofos em Jogo — Banco" (vazio = modo exemplo).
+         Dá para trocar no app: ⋮ › Configurar planilha. -->
+    <string name="planilha_id" translatable="false">1_Xc83HaQ2iB21-9MsFtDJOFhRP9qaygWc4KGVZtddNQ</string>
+</resources>
