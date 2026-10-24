@@ -6,3 +6,4 @@ local.properties
 # chave de assinatura: guardar cópia fora do git
 keystore/
 dist/
+__pycache__/
