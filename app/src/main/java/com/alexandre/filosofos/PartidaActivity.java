@@ -32,6 +32,10 @@ public class PartidaActivity extends Activity {
     public static final String EXTRA_ANFITRIAO = "anfitriao", EXTRA_ASSENTOS = "assentos",
             EXTRA_HOST = "host", EXTRA_NOME1 = "nome1", EXTRA_NOME2 = "nome2";
 
+    /** 2 = Ágora, 3 = Labirinto dos Sofistas (o mesmo extra de DueloActivity) */
+    private int nivel;
+    private boolean contado;
+
     private Baralho baralho;
     private boolean anfitriao;
     private boolean saindo;
@@ -61,7 +65,8 @@ public class PartidaActivity extends Activity {
     protected void onCreate(Bundle salvo) {
         super.onCreate(salvo);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        baralho = DueloActivity.carregar(this);
+        nivel = getIntent().getIntExtra(DueloActivity.EXTRA_NIVEL, 2);
+        baralho = DueloActivity.carregar(this, nivel);
         anfitriao = getIntent().getBooleanExtra(EXTRA_ANFITRIAO, false);
         SharedPreferences prefs = getSharedPreferences("prefs", MODE_PRIVATE);
         meuId = prefs.getString("celular", null);
@@ -119,7 +124,8 @@ public class PartidaActivity extends Activity {
             return;
         }
         anuncio = new Rede.Anuncio(this);
-        anuncio.anunciar("Ágora · " + partida.duelo.nomes[0] + " × " + partida.duelo.nomes[1]);
+        anuncio.anunciar((nivel == 3 ? "Labirinto · " : "Ágora · ") + partida.duelo.nomes[0] + " × "
+                + partida.duelo.nomes[1]);
         assentoDoCelular.put(meuId, 0);
         atualizar();
     }
@@ -184,6 +190,17 @@ public class PartidaActivity extends Activity {
             @Override
             public void chegou(JSONObject m) {
                 if (m.optString("t").equals("estado")) {
+                    if (m.optBoolean("rpg") || m.optBoolean("falacias") != (nivel == 3)) {
+                        // entrou pelo nível errado: o duelo é do outro nível
+                        saindo = true;
+                        cliente.fechar();
+                        Ui.dialogo(PartidaActivity.this).setMessage("Este duelo é "
+                                        + (m.optBoolean("rpg") ? "da Escola de Atenas (nível 4)"
+                                        : m.optBoolean("falacias") ? "do Labirinto dos Sofistas (nível 3)" : "da Ágora (nível 2)")
+                                        + ". Entrem por lá.")
+                                .setPositiveButton("OK", (d, w) -> finish()).setCancelable(false).show();
+                        return;
+                    }
                     desenhar(m);
                 } else if (m.optString("t").equals("cheio")) {
                     saindo = true;
@@ -425,7 +442,7 @@ public class PartidaActivity extends Activity {
     private void argumento(JSONObject e) {
         cabecalho(e);
         int d = e.optInt("dupla");
-        mesa(e);
+        if (e.has("mesa")) mesa(e);
         if (e.optBoolean("confirmada")) {
             aviso("Argumento enviado", e.optBoolean("outraConfirmada") ? "Calculando…"
                     : "Esperando " + nome(e, 1 - d) + " argumentar.", cor(d));
@@ -436,7 +453,8 @@ public class PartidaActivity extends Activity {
         q.setPadding(0, Ui.dp(this, 10), 0, 0);
         corpo.addView(q);
         TextView tipo = Ui.texto(this, 13, R.color.texto_suave);
-        tipo.setText(p.optBoolean("objecao") ? "Objeção" : "Defesa da tese");
+        tipo.setText(e.optBoolean("falacias") ? "Desmascarem o truque de " + nome(e, 1 - d)
+                : p.optBoolean("objecao") ? "Objeção" : "Defesa da tese");
         tipo.setPadding(0, 0, 0, Ui.dp(this, 8));
         corpo.addView(tipo);
         consenso(e, false);
@@ -536,7 +554,12 @@ public class PartidaActivity extends Activity {
     private void fim(JSONObject e) {
         int v = e.optInt("vencedor", -1);
         corpo.addView(Ui.rotulo(this, "Fim do duelo", R.color.texto_suave));
-        TextView t = v >= 0 ? nomeDupla(e, v, 28) : Ui.titulo(this, 28, "Empate na ágora");
+        if (!contado) {
+            contado = true;
+            DueloActivity.contarDuelo(this, nivel);
+        }
+        TextView t = v >= 0 ? nomeDupla(e, v, 28)
+                : Ui.titulo(this, 28, e.optBoolean("falacias") ? "Empate no labirinto" : "Empate na ágora");
         if (v >= 0) t.setText(nome(e, v) + " venceu o duelo!");
         t.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 12));
         corpo.addView(t);
@@ -551,7 +574,9 @@ public class PartidaActivity extends Activity {
         }
         corpo.addView(c);
         TextView m = Ui.texto(this, 15, R.color.texto_suave);
-        m.setText(v >= 0 ? "Venceu quem argumentou melhor, não o filósofo mais forte."
+        m.setText(e.optBoolean("falacias")
+                ? (v >= 0 ? "Venceu quem desmascarou mais truques." : "Nenhuma dupla caiu mais que a outra nos truques.")
+                : v >= 0 ? "Venceu quem argumentou melhor, não o filósofo mais forte."
                 : "Nenhuma tese derrotou a outra. Na filosofia, um bom debate termina com uma pergunta melhor.");
         corpo.addView(m);
         botao("Voltar ao início", true, x -> finish());

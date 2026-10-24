@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gerado por ferramentas/insignias/gerar.py; insígnia conquistada, já com o disco e as cores -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:pathData="M0.40 24.00 a23.60 23.60 0 1 0 47.20 0 a23.60 23.60 0 1 0 -47.20 0 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="6" android:startY="4" android:endX="42" android:endY="44"><item android:offset="0" android:color="#FFFFF1A8"/><item android:offset="0.35" android:color="#FFE3A21A"/><item android:offset="0.65" android:color="#FFB87408"/><item android:offset="1" android:color="#FFFFDB63"/></gradient></aapt:attr></path>
+    <path android:pathData="M3.00 24.00 a21.00 21.00 0 1 0 42.00 0 a21.00 21.00 0 1 0 -42.00 0 Z"><aapt:attr name="android:fillColor"><gradient android:type="radial" android:centerX="19" android:centerY="15" android:gradientRadius="28"><item android:offset="0" android:color="#FF3FC1A8"/><item android:offset="0.5" android:color="#FF127A6A"/><item android:offset="1" android:color="#FF063A33"/></gradient></aapt:attr></path>
+    <path android:pathData="M3.00 24.00 a21.00 21.00 0 1 0 42.00 0 a21.00 21.00 0 1 0 -42.00 0 Z" android:strokeColor="#FFFFE08A" android:strokeWidth="0.7" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M28.52 8.24 A16.4 16.4 0 1 1 19.48 8.24 M20.53 36.11 A12.6 12.6 0 1 1 27.47 36.11 M32.54 21.87 A8.8 8.8 0 1 1 30.11 17.67 M19.15 25.21 A5.0 5.0 0 1 1 20.53 27.60" android:strokeColor="#FFF7C948" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M24 7.6 V11.4 M24 36.6 V40.4 M31.6 19.6 L34.9 17.7 M14.2 29.4 L17.4 27.6 M19.7 30.3 L17.8 33.6" android:strokeColor="#FFF7C948" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M21.80 24.00 a2.20 2.20 0 1 0 4.40 0 a2.20 2.20 0 1 0 -4.40 0 Z" android:fillColor="#FFFFFFFF" />
+    <path android:pathData="M38.2 8.2 Q38.684000000000005 9.916 40.400000000000006 10.4 Q38.684000000000005 10.884 38.2 12.600000000000001 Q37.716 10.884 36.0 10.4 Q37.716 9.916 38.2 8.2 Z M9.4 36.8 Q9.752 38.048 11.0 38.4 Q9.752 38.751999999999995 9.4 40.0 Q9.048 38.751999999999995 7.800000000000001 38.4 Q9.048 38.048 9.4 36.8 Z" android:fillColor="#FFFFFFFF" />
+</vector>

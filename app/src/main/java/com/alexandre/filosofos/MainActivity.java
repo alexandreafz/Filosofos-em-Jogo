@@ -28,7 +28,9 @@ import java.util.Locale;
 public class MainActivity extends Activity {
 
     private Dados dados;
-    private LinearLayout corpo;
+    private LinearLayout corpo, barra;
+    /** a linha de status no fim da tela (atualizada sozinha, sem redesenhar a tela inteira) */
+    private TextView status;
     private String statusRede = "";
     private boolean baixando, perguntandoDupla;
     /** baixa de novo ao voltar para a tela se a última atualização for mais velha que isto */
@@ -51,7 +53,7 @@ public class MainActivity extends Activity {
         rolagem.addView(corpo);
         raiz.addView(rolagem, new LinearLayout.LayoutParams(-1, 0, 1));
 
-        LinearLayout barra = new LinearLayout(this);
+        barra = new LinearLayout(this);
         barra.setPadding(m, Ui.dp(this, 8), m, m);
         Button jogar = Ui.botao(this, "Jogar", true);
         barra.addView(jogar, new LinearLayout.LayoutParams(-1, -2));
@@ -83,6 +85,12 @@ public class MainActivity extends Activity {
 
     private void montar() {
         corpo.removeAllViews();
+        if (dados.desativado()) {
+            barra.setVisibility(View.GONE);
+            telaDesativada();
+            return;
+        }
+        barra.setVisibility(View.VISIBLE);
         Config cfg = dados.config;
         Dupla dupla = dados.dupla();
 
@@ -118,6 +126,8 @@ public class MainActivity extends Activity {
         String sel = trilhaSelecionada();
         for (Config.Trilha t : cfg.trilhas) corpo.addView(cartaoTrilha(cfg, dupla, t, t.nome.equals(sel)));
         corpo.addView(cartaoAgora(cfg, dupla));
+        corpo.addView(cartaoLabirinto(cfg, dupla));
+        corpo.addView(cartaoEscola(cfg, dupla));
         mostrarStatus();
         conferirDupla();
     }
@@ -205,6 +215,69 @@ public class MainActivity extends Activity {
         return cartao;
     }
 
+    /** O nível 3: o Labirinto dos Sofistas, com cadeado até a dupla concluir duelos na Ágora. */
+    private View cartaoLabirinto(Config cfg, Dupla dupla) {
+        boolean livre = Insignia.labirinto(cfg, dupla);
+        LinearLayout cartao = Ui.cartao(this, livre ? R.color.cartao_claro : R.color.cartao,
+                livre ? R.color.laranja : R.color.borda, livre ? 2 : 0);
+        cartao.setOrientation(LinearLayout.HORIZONTAL);
+        View ins = Insignia.criar(this, Insignia.LABIRINTO, 52, livre);
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) ins.getLayoutParams();
+        lp.rightMargin = Ui.dp(this, 14);
+        lp.gravity = android.view.Gravity.CENTER_VERTICAL;
+        cartao.addView(ins);
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.addView(Ui.rotulo(this, "Nível 3", livre ? R.color.laranja : R.color.texto_suave));
+        c.addView(Ui.titulo(this, 18, livre ? "Entrar no Labirinto dos Sofistas" : "Labirinto dos Sofistas"));
+        TextView t = Ui.texto(this, 14, R.color.texto_suave);
+        t.setText(livre ? "Duelo de falácias: escondam um truque num argumento e desmascarem o da outra dupla."
+                : !Insignia.agora(cfg, dupla) ? "Liberado depois da Ágora (nível 2)."
+                : "Liberado depois de concluir " + cfg.duelosNivel3 + " duelos na Ágora: "
+                + Math.min(dupla.duelosAgora, cfg.duelosNivel3) + " de " + cfg.duelosNivel3 + ".");
+        c.addView(t);
+        cartao.addView(c, new LinearLayout.LayoutParams(0, -2, 1));
+        cartao.setOnClickListener(v -> {
+            if (livre) {
+                startActivity(new Intent(this, AgoraActivity.class).putExtra(DueloActivity.EXTRA_NIVEL, 3)
+                        .putExtra(AgoraActivity.EXTRA_DUPLA, dupla.numero == 0 ? ""
+                                : dupla.nome() + (dupla.turma.isEmpty() ? "" : " · " + dupla.turma)));
+            } else {
+                mostrarInsignias();
+            }
+        });
+        return cartao;
+    }
+
+    /** O nível 4: a Escola de Atenas (o RPG), com cadeado até a dupla concluir duelos no Labirinto. */
+    private View cartaoEscola(Config cfg, Dupla dupla) {
+        boolean livre = Insignia.escola(cfg, dupla);
+        LinearLayout cartao = Ui.cartao(this, livre ? R.color.cartao_claro : R.color.cartao,
+                livre ? R.color.laranja : R.color.borda, livre ? 2 : 0);
+        cartao.setOrientation(LinearLayout.HORIZONTAL);
+        View ins = Insignia.criar(this, Insignia.ESCOLA, 52, livre);
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) ins.getLayoutParams();
+        lp.rightMargin = Ui.dp(this, 14);
+        lp.gravity = android.view.Gravity.CENTER_VERTICAL;
+        cartao.addView(ins);
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.addView(Ui.rotulo(this, "Nível 4", livre ? R.color.laranja : R.color.texto_suave));
+        c.addView(Ui.titulo(this, 18, livre ? "Entrar na Escola de Atenas" : "Escola de Atenas"));
+        TextView t = Ui.texto(this, 14, R.color.texto_suave);
+        t.setText(livre ? "RPG: batalhas por turnos em que cada filósofo luta com os poderes da própria teoria."
+                : !Insignia.labirinto(cfg, dupla) ? "Liberada depois do Labirinto dos Sofistas (nível 3)."
+                : "Liberada depois de concluir " + cfg.duelosNivel4 + " duelos no Labirinto: "
+                + Math.min(dupla.duelosLabirinto, cfg.duelosNivel4) + " de " + cfg.duelosNivel4 + ".");
+        c.addView(t);
+        cartao.addView(c, new LinearLayout.LayoutParams(0, -2, 1));
+        cartao.setOnClickListener(v -> {
+            if (livre) startActivity(new Intent(this, RpgActivity.class));
+            else mostrarInsignias();
+        });
+        return cartao;
+    }
+
     private View cartaoTrilha(Config cfg, Dupla dupla, Config.Trilha t, boolean selecionada) {
         LinearLayout c = Ui.cartao(this, R.color.cartao,
                 selecionada ? R.color.laranja : R.color.borda, selecionada ? 2 : 0);
@@ -244,6 +317,19 @@ public class MainActivity extends Activity {
 
     private void mostrarStatus() {
         TextView s = Ui.texto(this, 13, R.color.texto_suave);
+        s.setText(textoStatus());
+        s.setPadding(0, Ui.dp(this, 8), 0, 0);
+        corpo.addView(s);
+        status = s;
+    }
+
+    /** Atualiza só a linha de status; se a tela não tem uma (ainda sem banco), redesenha. */
+    private void atualizarStatus() {
+        if (status != null && status.getParent() != null && !dados.config.trilhas.isEmpty()) status.setText(textoStatus());
+        else montar();
+    }
+
+    private String textoStatus() {
         StringBuilder b = new StringBuilder();
         if (dados.exemplo()) {
             b.append("Modo exemplo: questões de demonstração que vêm no app. "
@@ -257,9 +343,7 @@ public class MainActivity extends Activity {
         int pend = dados.exemplo() ? 0 : dados.pendentes();
         if (pend > 0) b.append("\n").append(pend).append(pend == 1 ? " resultado" : " resultados")
                 .append(" esperando internet para ir ao professor.");
-        s.setText(b);
-        s.setPadding(0, Ui.dp(this, 8), 0, 0);
-        corpo.addView(s);
+        return b.toString();
     }
 
     private String trilhaSelecionada() {
@@ -268,7 +352,49 @@ public class MainActivity extends Activity {
         return dados.config.trilhas.isEmpty() ? "" : dados.config.trilhas.get(0).nome;
     }
 
+    /** O professor desativou este celular na planilha Celulares: nada para jogar até reativar. */
+    private void telaDesativada() {
+        TextView menu = Ui.titulo(this, 22, "⋮");
+        menu.setTextColor(getColor(R.color.texto_suave));
+        menu.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 4), 0);
+        menu.setOnClickListener(this::menu);
+        corpo.addView(Ui.linha(this, Ui.rotulo(this, "Filósofos em Jogo", R.color.texto_suave), menu));
+        boolean pendente = dados.esperandoLiberacao();
+        boolean antiga = dados.versaoAntiga();
+        TextView titulo = Ui.titulo(this, 26, antiga ? "Esta versão do app está desatualizada"
+                : pendente ? "Este celular está esperando a liberação do professor"
+                : "Este celular foi desativado pelo professor");
+        titulo.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 14));
+        corpo.addView(titulo);
+        LinearLayout c = Ui.cartao(this, R.color.cartao, R.color.laranja, 1);
+        TextView t = Ui.texto(this, 15, R.color.texto);
+        t.setText(antiga
+                ? "O professor pede a versão " + dados.versaoMinimaPedida() + " ou mais nova (esta é a "
+                + dados.versaoDoApp() + "). Peça o arquivo novo ao professor e instale por cima: os pontos e as "
+                + "conquistas das duplas continuam. Até lá, as questões foram apagadas deste celular."
+                : pendente
+                ? "O professor libera cada celular novo na planilha dele. Este já está registrado: peça a liberação "
+                + "e toque em Verificar agora (precisa de internet)."
+                : "As questões e os baralhos foram apagados deste celular. Os pontos e as conquistas das duplas "
+                + "continuam guardados: quando o professor reativar o celular, o app baixa tudo de novo e a dupla "
+                + "continua de onde parou.");
+        c.addView(t);
+        corpo.addView(c);
+        Button verificar = Ui.botao(this, baixando ? "Verificando…" : "Verificar agora", false);
+        verificar.setOnClickListener(v -> atualizar(true));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = Ui.dp(this, 6);
+        corpo.addView(verificar, lp);
+        if (!statusRede.isEmpty()) {
+            TextView s = Ui.texto(this, 13, R.color.texto_suave);
+            s.setText(statusRede);
+            s.setPadding(0, Ui.dp(this, 10), 0, 0);
+            corpo.addView(s);
+        }
+    }
+
     private void abrir(Class<?> tela) {
+        if (dados.desativado()) return;
         if (dados.config.trilhas.isEmpty()) {
             Toast.makeText(this, "Ainda não há questões neste celular.", Toast.LENGTH_SHORT).show();
             return;
@@ -300,7 +426,10 @@ public class MainActivity extends Activity {
         }
         if (baixando) return;
         baixando = true;
-        montar();
+        status = dados.desativado() ? null : status;   // na tela de desativado não há linha de status
+        if (dados.desativado()) montar();
+        else atualizarStatus();
+        String antes = dados.assinatura();
         new Thread(() -> {
             String msg = "";
             try {
@@ -322,7 +451,9 @@ public class MainActivity extends Activity {
                 }
                 if (!isFinishing()) {
                     dados.carregar();
-                    montar();
+                    // só redesenha a tela se a atualização trouxe algo novo (evita a "piscada")
+                    if (dados.desativado() || !antes.equals(dados.assinatura())) montar();
+                    else atualizarStatus();
                     if (dados.avisarZerado()) {
                         Ui.dialogo(this).setTitle("Pontuação zerada")
                                 .setMessage("O professor zerou a pontuação. Todas as duplas recomeçam do zero neste "
@@ -339,6 +470,16 @@ public class MainActivity extends Activity {
     private void menu(View ancora) {
         PopupMenu p = new PopupMenu(this, ancora);
         p.getMenu().add(0, 1, 0, "Atualizar agora");
+        if (dados.desativado()) {
+            p.getMenu().add(0, 8, 100, "Sobre");
+            p.setOnMenuItemClickListener(i -> {
+                if (i.getItemId() == 1) atualizar(true);
+                else sobre();
+                return true;
+            });
+            p.show();
+            return;
+        }
         p.getMenu().add(0, 6, 0, "Conquistas");
         p.getMenu().add(0, 7, 0, "Banco de questões");
         p.getMenu().add(0, 8, 100, "Sobre");
@@ -505,6 +646,18 @@ public class MainActivity extends Activity {
                 + ".* " + Insignia.SENTIDOS[Insignia.AGORA]
                 + (agora ? "\nLiberada: toque em \"Entrar na Ágora\" na tela inicial."
                 : "\nLiberada junto com a coruja de Minerva.")));
+        boolean lab = Insignia.labirinto(cfg, dupla);
+        l.addView(linhaInsignia(Insignia.LABIRINTO, lab, "**Nível 3 · Labirinto dos Sofistas**\n*"
+                + Insignia.NOMES[Insignia.LABIRINTO] + ".* " + Insignia.SENTIDOS[Insignia.LABIRINTO]
+                + (lab ? "\nLiberado: toque em \"Entrar no Labirinto dos Sofistas\" na tela inicial."
+                : "\nLiberado depois de concluir " + cfg.duelosNivel3 + " duelos na Ágora ("
+                + Math.min(dupla.duelosAgora, cfg.duelosNivel3) + " de " + cfg.duelosNivel3 + ").")));
+        boolean esc = Insignia.escola(cfg, dupla);
+        l.addView(linhaInsignia(Insignia.ESCOLA, esc, "**Nível 4 · Escola de Atenas**\n*"
+                + Insignia.NOMES[Insignia.ESCOLA] + ".* " + Insignia.SENTIDOS[Insignia.ESCOLA]
+                + (esc ? "\nLiberada: toque em \"Entrar na Escola de Atenas\" na tela inicial."
+                : "\nLiberada depois de concluir " + cfg.duelosNivel4 + " duelos no Labirinto ("
+                + Math.min(dupla.duelosLabirinto, cfg.duelosNivel4) + " de " + cfg.duelosNivel4 + ").")));
         ScrollView sv = new ScrollView(this);
         sv.addView(l);
         Ui.dialogo(this).setTitle("Conquistas da " + dupla.nome()).setView(sv).setPositiveButton("OK", null).show();
@@ -533,9 +686,16 @@ public class MainActivity extends Activity {
         TextView t = Ui.texto(this, 15, R.color.texto);
         t.setText(Ui.marcacao("**Filósofos em Jogo**" + (versao.isEmpty() ? "" : " · versão " + versao)
                 + "\nRevisão cooperativa de Filosofia, em dupla.\n\n"
-                + "**Idealizadores e criadores**\n"
-                + "Alexandre Ferreira\nab4kzcmju@mozmail.com\n\n"
-                + "Jesus Pearce\njesuspearce55@gmail.com"));
+                + "**Alexandre Ferreira** · ab4kzcmju@mozmail.com\n"
+                + "Criação do jogo (mecânicas, trilhas, questões, conquistas, Ágora, Labirinto dos Sofistas e o "
+                + "RPG Escola de Atenas) e revisão de questões.\n\n"
+                + "**Jesus Pearce** · jesuspearce55@gmail.com\n"
+                + "Ideia do aplicativo, criação e revisão de questões. Produto educacional da sua pesquisa de "
+                + "mestrado.\n\n"
+                + "**Licença**\nCreative Commons Atribuição-NãoComercial (CC BY-NC): pode ser copiado, "
+                + "adaptado e compartilhado, com crédito aos autores e sem fins comerciais.\n\n"
+                + "*A lista de falácias do Labirinto dos Sofistas se baseia no projeto \"Your Logical Fallacy Is\" "
+                + "(yourlogicalfallacyis.com, licença CC BY-NC).*"));
         android.text.util.Linkify.addLinks(t, android.text.util.Linkify.EMAIL_ADDRESSES);
         t.setLinkTextColor(getColor(R.color.azul));
         int p = Ui.dp(this, 22);
@@ -560,6 +720,12 @@ public class MainActivity extends Activity {
                 + "em todas as trilhas (⋮ › Conquistas).\n");
         s.append("\n**Nível 2: a Ágora.** A coruja libera a Ágora, um duelo de ideias entre duplas, num celular "
                 + "só ou em rede (2 ou 4 celulares). Dá para voltar às trilhas a qualquer momento.\n");
+        s.append("\n**Nível 3: o Labirinto dos Sofistas.** Depois de ").append(cfg.duelosNivel3)
+                .append(" duelos concluídos na Ágora, abre o duelo de falácias: cada dupla esconde um truque num "
+                        + "argumento e desmascara o da outra.\n");
+        s.append("\n**Nível 4: a Escola de Atenas.** Depois de ").append(cfg.duelosNivel4)
+                .append(" duelos concluídos no Labirinto, abre o RPG: batalhas por turnos entre filósofos, contra o "
+                        + "computador (campanha) ou entre duplas.\n");
         s.append("\n**Questões da turma:** as questões são escritas pelas duplas no formulário (⋮ › Criar questão), "
                 + "passam por revisão de outra dupla e só entram no jogo depois de validadas pelo professor.\n\n");
         s.append("**Resultados:** ao fim de cada sessão, o placar vai para a planilha do professor. "

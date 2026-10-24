@@ -179,6 +179,7 @@ public final class Partida {
             o.put("vitorias", new JSONArray().put(duelo.vitorias[0]).put(duelo.vitorias[1]));
             o.put("pontosTotais", new JSONArray().put(duelo.pontosTotais[0]).put(duelo.pontosTotais[1]));
             o.put("empates", duelo.empates);
+            o.put("falacias", duelo.baralho.falacias);
             JSONArray con = new JSONArray();
             for (int a = 0; a < assentos; a++) con.put(conectado[a]);
             o.put("conectados", con);
@@ -194,7 +195,9 @@ public final class Partida {
             if (assentos == 4 && voto[parceiro] != null && conectado[parceiro]) o.put("votoParceiro", voto[parceiro]);
             if (assentos == 4) o.put("parceiroConectado", conectado[parceiro]);
 
-            if (fase == Fase.ARGUMENTO || fase == Fase.RESULTADO) {
+            // no Labirinto as cartas na mesa são a resposta: só aparecem no resultado
+            boolean mesaVisivel = fase == Fase.RESULTADO || (fase == Fase.ARGUMENTO && !duelo.baralho.falacias);
+            if (mesaVisivel) {
                 o.put("mesa", new JSONArray().put(duelo.escolhidas[0].id).put(duelo.escolhidas[1].id));
                 o.put("vantagem", new JSONArray().put(duelo.vantagem(0)).put(duelo.vantagem(1)));
             }
@@ -217,7 +220,10 @@ public final class Partida {
             // as cartas vão junto: o baralho do outro celular pode estar desatualizado
             JSONObject cartas = new JSONObject();
             for (Baralho.Carta c : duelo.maos.get(d)) cartas.put(c.id, carta(c));
-            for (Baralho.Carta c : duelo.escolhidas) if (c != null) cartas.put(c.id, carta(c));
+            if (duelo.escolhidas[d] != null) cartas.put(duelo.escolhidas[d].id, carta(duelo.escolhidas[d]));
+            if (mesaVisivel && duelo.escolhidas[1 - d] != null) {
+                cartas.put(duelo.escolhidas[1 - d].id, carta(duelo.escolhidas[1 - d]));
+            }
             o.put("cartas", cartas);
             return o;
         } catch (JSONException e) {

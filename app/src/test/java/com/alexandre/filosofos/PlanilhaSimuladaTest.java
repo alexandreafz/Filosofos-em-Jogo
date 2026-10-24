@@ -94,4 +94,35 @@ public class PlanilhaSimuladaTest {
         assertTrue(b.sintese(hume, descartes).contains("Kant"));
         assertEquals("Síntese da dupla 5.", b.sintese(b.carta("john-locke"), b.carta("immanuel-kant")));
     }
+
+    @Test
+    public void labirintoPelaPlanilha() throws IOException {
+        Config c = Config.ler(ConfigTest.ler(DIR + "config.csv"));
+        assertTrue(c.temFormArgumentos());
+        assertEquals(3, c.duelosNivel3);
+        assertTrue(!c.labirintoLivre && !c.falaciasGid.isEmpty() && !c.argumentosGid.isEmpty());
+        assertTrue(c.linkCriarArgumento("3º A", 5).contains(c.camposArgumentos.get("dupla") + "=5"));
+        Baralho b = Baralho.lerFalacias(ConfigTest.ler(DIR + "falacias.csv"), ConfigTest.ler(DIR + "argumentos.csv"));
+        assertEquals(24, b.cartas.size());
+        assertEquals(49, b.quantosConfrontos());   // 48 de exemplo + 1 escrito por uma dupla
+        // o id calculado pela planilha (nome sem acentos) é o mesmo do app: os ícones casam
+        assertEquals("Falácia do apostador", b.carta("falacia-do-apostador").filosofo);
+        assertEquals("Apelo à emoção", b.carta("apelo-a-emocao").filosofo);
+    }
+
+    @Test
+    public void celularesDesativados() throws IOException {
+        Config c = Config.ler(ConfigTest.ler(DIR + "config.csv"));
+        assertTrue(c.temFormRegistro());
+        assertTrue(c.formRegistro.endsWith("/formResponse"));
+        assertTrue(c.camposRegistro.containsKey("celular") && c.camposRegistro.containsKey("estado"));
+        assertTrue(Dados.bloqueado(c, "aaa111"));    // Ativo = Não na planilha Celulares
+        assertTrue(!Dados.bloqueado(c, "bbb222"));
+        assertTrue(!c.celularesPendentes && !Dados.pendente(c, "bbb222"));
+        Config p = Config.ler("celulares_novos,pendente\nliberado,aaa\npendente,bbb\n");
+        assertTrue(!Dados.pendente(p, "aaa"));     // liberado (Sim)
+        assertTrue(Dados.pendente(p, "bbb"));      // Pendente na planilha
+        assertTrue(Dados.pendente(p, "zzz"));      // nunca visto: espera
+        assertTrue(Dados.pendente(Config.ler("pendente,bbb\n"), "bbb"));   // Pendente espera mesmo no modo liberado
+    }
 }

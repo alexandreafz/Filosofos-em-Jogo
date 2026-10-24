@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Filósofos em Jogo: guia do professor</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root { --noite: #1E2648; --laranja: #F7A928; --ouro: #B87408; --azul: #2A86B8; --verde: #2E6B3A;
+          --cinza: #5B6478; --fundo: #F4F6FC; --borda: #D5DAEA; }
+  body { font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; font-size: 10.6pt; line-height: 1.5;
+         color: #222; margin: 0; }
+  h1 { color: var(--noite); font-size: 25pt; margin: 0 0 2mm; }
+  h2 { color: var(--noite); font-size: 16pt; margin: 9mm 0 3mm; padding-bottom: 1.5mm;
+       border-bottom: 2px solid var(--laranja); page-break-after: avoid; }
+  h3 { color: var(--noite); font-size: 12.5pt; margin: 6mm 0 2mm; page-break-after: avoid; }
+  p { margin: 0 0 2.6mm; }
+  .sub { color: var(--ouro); font-weight: bold; font-size: 12.5pt; margin-bottom: 6mm; }
+  .capa { border-left: 6px solid var(--laranja); padding: 4mm 6mm; background: var(--fundo); margin-bottom: 6mm; }
+  .quebra { page-break-before: always; }
+  .caixa { border-radius: 6px; padding: 3mm 4mm; margin: 3mm 0 4mm; page-break-inside: avoid; }
+  .dica { background: #EAF6EC; border-left: 5px solid #5BB86E; }
+  .atencao { background: #FFF4DE; border-left: 5px solid var(--laranja); }
+  .nunca { background: #FDECEC; border-left: 5px solid #D9534F; }
+  .caixa b.t { display: block; margin-bottom: 1mm; }
+  ol.passos { counter-reset: p; list-style: none; padding-left: 0; margin: 2mm 0 4mm; }
+  ol.passos > li { counter-increment: p; position: relative; padding: 0 0 2.2mm 9mm; page-break-inside: avoid; }
+  ol.passos > li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 6mm; height: 6mm;
+       border-radius: 50%; background: var(--noite); color: #fff; font-weight: bold; font-size: 9pt;
+       text-align: center; line-height: 6mm; }
+  ul { margin: 1mm 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 9.8pt; page-break-inside: auto; }
+  th { background: var(--noite); color: #fff; text-align: left; padding: 2mm 2.5mm; }
+  td { border-bottom: 1px solid var(--borda); padding: 2mm 2.5mm; vertical-align: top; }
+  tr { page-break-inside: avoid; }
+  tr:nth-child(even) td { background: #FAFBFE; }
+  code, .cod { font-family: "DejaVu Sans Mono", monospace; font-size: 9.2pt; background: #EEF1F8;
+       padding: 0.3mm 1.2mm; border-radius: 3px; }
+  .menu { font-weight: bold; color: var(--noite); }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: bold; padding: 0.3mm 2mm; border-radius: 3mm; }
+  .sua { background: #FDECEC; color: #A33; }
+  .pub { background: #E3F3FA; color: #1F6E92; }
+  .sumario { columns: 2; column-gap: 8mm; font-size: 10pt; }
+  .sumario div { margin-bottom: 1mm; }
+  .rodape { color: var(--cinza); font-size: 8.5pt; margin-top: 8mm; border-top: 1px solid var(--borda); padding-top: 2mm; }
+  svg text { font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<h1>Filósofos em Jogo</h1>
+<div class="sub">Guia do professor: as planilhas, o script e como instalar tudo</div>
+
+<div class="capa">
+  <p><b>Para quem é este guia:</b> para o professor que vai cuidar do jogo, sem precisar saber programar.
+  Tudo acontece em duas coisas que você já conhece: <b>planilhas do Google</b> e <b>formulários do Google</b>.
+  Um pequeno programa, o <b>script</b>, liga as peças e trabalha sozinho.</p>
+  <p style="margin:0"><b>Em uma frase:</b> os alunos escrevem questões num formulário; você aprova na sua planilha;
+  o script copia as aprovadas para uma planilha pública; o app dos alunos baixa dessa planilha pública.</p>
+</div>
+
+<div class="sumario">
+  <div>1. Como as peças se encaixam</div>
+  <div>2. O script: o "robô" do jogo</div>
+  <div>3. As planilhas, uma por uma</div>
+  <div>4. Os formulários</div>
+  <div>5. Tarefas do dia a dia, passo a passo</div>
+  <div>6. Instalar do zero numa conta nova do Google</div>
+  <div>7. Quando sair uma versão nova do script</div>
+  <div>8. Lista das funções do script</div>
+  <div>9. Problemas comuns</div>
+  <div>10. Palavras que aparecem neste guia</div>
+</div>
+
+<h2>1. Como as peças se encaixam</h2>
+
+<svg viewBox="0 0 700 300" width="100%" style="margin: 2mm 0 4mm">
+  <defs><marker id="s" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8 Z" fill="#5B6478"/></marker></defs>
+  <g font-size="12">
+    <rect x="10" y="20" width="150" height="62" rx="8" fill="#FFF4DE" stroke="#F7A928"/>
+    <text x="85" y="45" text-anchor="middle" font-weight="bold">Formulários</text>
+    <text x="85" y="63" text-anchor="middle" font-size="10.5">os alunos escrevem</text>
+    <text x="85" y="76" text-anchor="middle" font-size="10.5">questões e cartas</text>
+
+    <rect x="230" y="20" width="200" height="62" rx="8" fill="#FDECEC" stroke="#D9534F"/>
+    <text x="330" y="45" text-anchor="middle" font-weight="bold">Planilha Gestão (sua)</text>
+    <text x="330" y="63" text-anchor="middle" font-size="10.5">você aprova (Validada)</text>
+    <text x="330" y="76" text-anchor="middle" font-size="10.5">e cuida das turmas e trilhas</text>
+
+    <rect x="500" y="20" width="190" height="62" rx="8" fill="#E3F3FA" stroke="#2A86B8"/>
+    <text x="595" y="45" text-anchor="middle" font-weight="bold">Planilha pública</text>
+    <text x="595" y="63" text-anchor="middle" font-size="10.5">só o que foi aprovado;</text>
+    <text x="595" y="76" text-anchor="middle" font-size="10.5">o app lê daqui</text>
+
+    <rect x="500" y="160" width="190" height="62" rx="8" fill="#1E2648"/>
+    <text x="595" y="186" text-anchor="middle" font-weight="bold" fill="#fff">App nos celulares</text>
+    <text x="595" y="204" text-anchor="middle" font-size="10.5" fill="#F7C948">as duplas jogam</text>
+
+    <rect x="230" y="160" width="200" height="62" rx="8" fill="#FDECEC" stroke="#D9534F"/>
+    <text x="330" y="184" text-anchor="middle" font-weight="bold">Resultados, Ranking</text>
+    <text x="330" y="200" text-anchor="middle" font-weight="bold">e Celulares (seus)</text>
+    <text x="330" y="215" text-anchor="middle" font-size="10.5">o app envia sozinho</text>
+
+    <rect x="10" y="160" width="150" height="62" rx="8" fill="#EAF6EC" stroke="#5BB86E"/>
+    <text x="85" y="186" text-anchor="middle" font-weight="bold">O script</text>
+    <text x="85" y="204" text-anchor="middle" font-size="10.5">faz as cópias e contas</text>
+    <text x="85" y="217" text-anchor="middle" font-size="10.5">sozinho, a toda hora</text>
+
+    <line x1="160" y1="51" x2="226" y2="51" stroke="#5B6478" stroke-width="2" marker-end="url(#s)"/>
+    <line x1="430" y1="51" x2="496" y2="51" stroke="#5B6478" stroke-width="2" marker-end="url(#s)"/>
+    <line x1="595" y1="82" x2="595" y2="156" stroke="#5B6478" stroke-width="2" marker-end="url(#s)"/>
+    <line x1="500" y1="191" x2="434" y2="191" stroke="#5B6478" stroke-width="2" marker-end="url(#s)"/>
+    <line x1="160" y1="191" x2="226" y2="191" stroke="#5BB86E" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="85" y1="160" x2="300" y2="86" stroke="#5BB86E" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="465" y="44" text-anchor="middle" font-size="10" fill="#5B6478">copia</text>
+    <text x="640" y="125" font-size="10" fill="#5B6478">baixa</text>
+    <text x="467" y="184" text-anchor="middle" font-size="10" fill="#5B6478">envia</text>
+  </g>
+  <text x="350" y="280" text-anchor="middle" font-size="11" fill="#5B6478">Vermelho = só seu · Azul = público (quem tem o link vê) · Verde = o script, que liga tudo</text>
+</svg>
+
+<p>Não há servidor nem mensalidade: tudo fica na sua conta do Google. O app funciona sem internet com a
+última cópia que baixou, e manda os resultados quando a internet voltar.</p>
+
+<h2>2. O script: o "robô" do jogo</h2>
+
+<p>O script é um arquivo de texto chamado <code>FilosofosEmJogo.gs</code>. Ele fica no site
+<b>script.google.com</b>, dentro de um "projeto" na sua conta. Pense nele como um <b>funcionário que
+trabalha sozinho</b>:</p>
+<ul>
+  <li><b>Na instalação</b> (uma vez só), ele cria a pasta "Filósofos em Jogo" no seu Drive, com todas as planilhas e
+    formulários já ligados entre si.</li>
+  <li><b>Toda vez que alguém envia um formulário</b>, ele organiza a resposta (dá um número, como Q0012, e marca
+    "Rascunho").</li>
+  <li><b>Toda vez que você edita a planilha de Gestão</b> (por exemplo, aprova uma questão), ele atualiza a planilha
+    pública em até 1 minuto.</li>
+  <li><b>A cada 10 minutos</b>, ele confere tudo de novo e refaz os resumos e o ranking, por garantia.</li>
+</ul>
+
+<div class="caixa dica"><b class="t">Você não precisa abrir o script no dia a dia.</b>
+Ele só é aberto para: instalar, colar uma versão nova, mudar uma regra (pontos, patentes, liberar níveis) ou
+executar uma função especial (ver a seção 8).</div>
+
+<h3>Como executar uma função do script</h3>
+<ol class="passos">
+  <li>Entre em <b>script.google.com</b> com a sua conta e abra o projeto do Filósofos em Jogo.</li>
+  <li>No alto da tela, ao lado do botão <span class="menu">Executar</span>, há uma lista com o nome das funções.
+    Escolha a função (por exemplo, <code>atualizarConfiguracao</code>).</li>
+  <li>Clique em <span class="menu">▶ Executar</span>. Embaixo abre o <b>Registro de execução</b>, que mostra o que o
+    script fez (e os links, quando for o caso).</li>
+</ol>
+
+<h3>As regras que você pode mudar no script</h3>
+<p>Logo no começo do script há um bloco chamado <code>CONFIG</code>, com as regras do jogo. Para mudar uma regra:
+troque o valor, salve (Ctrl+S) e execute <code>atualizarConfiguracao</code>. Os celulares recebem a mudança na
+próxima atualização, sem reinstalar o app.</p>
+<table>
+  <tr><th>Regra no CONFIG</th><th>O que é</th><th>Valor atual</th></tr>
+  <tr><td><code>rodadas</code></td><td>Questões por sessão de jogo</td><td>6</td></tr>
+  <tr><td><code>pontosPorNivel</code></td><td>Pontos das questões fáceis, médias e difíceis</td><td>40, 60, 80</td></tr>
+  <tr><td><code>novaTentativa</code></td><td>Quanto vale acertar depois de errar (em %)</td><td>50</td></tr>
+  <tr><td><code>repetida</code></td><td>Quanto vale uma questão já respondida antes (em %)</td><td>50</td></tr>
+  <tr><td><code>patentes</code></td><td>Pontos para Curioso, Aprendiz, Avançado e Mestre</td><td>1, 150, 350, 600</td></tr>
+  <tr><td><code>agoraLivre</code></td><td><code>true</code> libera a Ágora (nível 2) para todos</td><td>false</td></tr>
+  <tr><td><code>duelosNivel3</code></td><td>Duelos na Ágora para liberar o Labirinto (nível 3)</td><td>3</td></tr>
+  <tr><td><code>labirintoLivre</code></td><td><code>true</code> libera o Labirinto para todos</td><td>false</td></tr>
+  <tr><td><code>duelosNivel4</code></td><td>Duelos no Labirinto para liberar a Escola de Atenas (nível 4, o RPG)</td><td>3</td></tr>
+  <tr><td><code>nivel4Livre</code></td><td><code>true</code> libera a Escola de Atenas para todos</td><td>false</td></tr>
+  <tr><td><code>esperaGolpe</code></td><td>Escola de Atenas: turnos de espera depois de um golpe simples (para usar mais as perguntas)</td><td>3</td></tr>
+  <tr><td><code>celularesNovos</code></td><td><code>'liberado'</code>: celular novo funciona na hora;
+    <code>'pendente'</code>: espera a sua liberação</td><td>'liberado'</td></tr>
+  <tr><td><code>versaoMinima</code></td><td>Versão mais antiga do app que ainda pode jogar (ex.: <code>'1.4.3'</code>);
+    vazio = qualquer uma</td><td>''</td></tr>
+</table>
+<p>Turmas, trilhas, conceitos, cartas e falácias <b>não</b> ficam no CONFIG: você muda direto nas abas da planilha de
+Gestão (seção 3), e o script atualiza sozinho.</p>
+
+<h2>3. As planilhas, uma por uma</h2>
+<p>Todas ficam na pasta <b>"Filósofos em Jogo"</b> do seu Google Drive.</p>
+
+<h3>3.1. Filósofos em Jogo — Gestão <span class="tag sua">SÓ SUA</span></h3>
+<p>É a planilha principal, onde você trabalha. Tem o menu <span class="menu">Filósofos em Jogo</span> no alto
+(se não aparecer, feche e abra a planilha de novo). As abas:</p>
+<table>
+  <tr><th>Aba</th><th>Para que serve</th><th>O que você faz nela</th></tr>
+  <tr><td><b>Leia-me</b></td><td>Os links de tudo e um resumo das regras</td><td>Consulta</td></tr>
+  <tr><td><b>Questões</b></td><td>Chegam aqui as questões que os alunos enviam</td><td>Muda o <b>Status</b> para aprovar (5.1)</td></tr>
+  <tr><td><b>Resultados</b></td><td>O placar de cada sessão, enviado pelo app</td><td>Só consulta</td></tr>
+  <tr><td><b>Resumo das duplas, dos conceitos, das questões</b></td><td>Contas prontas: quem jogou, quais conceitos têm mais erros, quais questões são mais difíceis</td><td>Só consulta (o script reescreve)</td></tr>
+  <tr><td><b>Turmas</b></td><td>As turmas e quantas duplas cada uma tem</td><td>Acrescenta ou tira turmas (5.2)</td></tr>
+  <tr><td><b>Trilhas</b></td><td>As trilhas (Kant, Rousseau…) e os conceitos de cada uma</td><td>Cria, edita, ativa ou desativa trilhas (5.3)</td></tr>
+  <tr><td><b>Confrontos</b></td><td>Os confrontos da Ágora (nível 2) enviados pelos alunos</td><td>Aprova, como as questões</td></tr>
+  <tr><td><b>Cartas</b></td><td>As cartas de filósofos da Ágora</td><td>Edita, ativa ou desativa cartas</td></tr>
+  <tr><td><b>Sínteses</b></td><td>O texto que aparece quando duas cartas empatam</td><td>Edita</td></tr>
+  <tr><td><b>Argumentos</b></td><td>Os argumentos falaciosos do Labirinto (nível 3) enviados pelos alunos</td><td>Aprova, como as questões</td></tr>
+  <tr><td><b>Falácias</b></td><td>As cartas de falácias do Labirinto</td><td>Edita, ativa ou desativa falácias</td></tr>
+</table>
+<div class="caixa nunca"><b class="t">Não faça nas abas de respostas (Questões, Resultados, Confrontos, Argumentos):</b>
+não ordene, não apague colunas, não mude os títulos das colunas. Para procurar, use <b>filtros</b>
+(Dados › Criar um filtro). As abas "Resumo…" são reescritas pelo script: o que você escrever nelas se perde.</div>
+
+<h3>3.2. Filósofos em Jogo — Banco (público) <span class="tag pub">PÚBLICA</span></h3>
+<p>É a planilha que o app dos alunos lê. Tem as abas Config, Banco (as questões aprovadas), Progresso (os pontos de
+cada dupla), Cartas, Confrontos, Sínteses, Falácias e Argumentos.</p>
+<div class="caixa atencao"><b class="t">Não edite esta planilha.</b>
+Ela é reescrita pelo script a partir da Gestão: o que for mudado aqui se perde. Ela fica aberta para leitura por quem
+tiver o link (é assim que o app consegue baixar), então quem tiver o link pode ver os gabaritos das questões aprovadas.
+Não divulgue o link à toa.</div>
+
+<h3>3.3. Filósofos em Jogo — Ranking da escola <span class="tag sua">SUA</span></h3>
+<p>O ranking das duplas e das turmas, com medalhas e insígnias, atualizado sozinho. Para mostrar aos alunos (no
+projetor ou pelo celular): no botão <span class="menu">Compartilhar</span>, escolha "Qualquer pessoa com o link" como
+<b>Leitor</b>. Só mostra turma e número da dupla, sem nomes. Não edite à mão.</p>
+
+<h3>3.4. Filósofos em Jogo — Celulares <span class="tag sua">SÓ SUA</span></h3>
+<p>Mostra <b>quantos celulares usam o app</b> e deixa você <b>desligar</b> um celular. Cada celular se registra
+sozinho quando o app se atualiza com internet. No topo, um resumo (registrados, ativos, desativados, pendentes, quantos
+usaram nos últimos 30 dias); embaixo, uma linha por celular, com o modelo, a turma e a dupla, e a coluna
+<b>Ativo</b>. Veja a seção 5.7.</p>
+
+<h3>3.5. Filósofos em Jogo — Arquivo (data)</h3>
+<p>Só aparece se você usar "Zerar tudo": é uma cópia do que havia antes de apagar. Pode guardar ou apagar quando quiser.</p>
+
+<h2>4. Os formulários</h2>
+<table>
+  <tr><th>Formulário</th><th>Quem preenche</th><th>Para quê</th></tr>
+  <tr><td><b>Criar questão</b></td><td>Os alunos</td><td>Questões das trilhas (nível 1). O app abre já com turma, dupla e trilha preenchidas (⋮ › Criar questão).</td></tr>
+  <tr><td><b>Ágora: criar confronto</b></td><td>Os alunos</td><td>A objeção que um filósofo faria a outro (nível 2). Botão "Criar um confronto" na Ágora.</td></tr>
+  <tr><td><b>Labirinto: criar argumento</b></td><td>Os alunos</td><td>Um argumento que comete uma falácia (nível 3). Botão no Labirinto.</td></tr>
+  <tr><td><b>Resultados</b></td><td>O app, sozinho</td><td>O placar de cada sessão. Não divulgue.</td></tr>
+  <tr><td><b>Registro de celulares</b></td><td>O app, sozinho</td><td>Avisa que o celular usa o app. Não divulgue.</td></tr>
+</table>
+<p>Os links dos formulários dos alunos ficam na aba <b>Leia-me</b> da Gestão e no menu
+<span class="menu">Filósofos em Jogo › Ver os links</span>.</p>
+
+<h2>5. Tarefas do dia a dia, passo a passo</h2>
+
+<h3>5.1. Aprovar uma questão (ou confronto, ou argumento)</h3>
+<ol class="passos">
+  <li>Abra a planilha de Gestão, aba <b>Questões</b> (ou Confrontos, ou Argumentos).</li>
+  <li>As novas chegam na última linha, com Status <b>Rascunho</b> e um número (Q0001, C0001, A0001…).</li>
+  <li>Leia. Se precisar, corrija o texto direto na célula: a correção vale para o jogo.</li>
+  <li>Se quiser a revisão por pares: mude o Status para <b>Em revisão</b> e anote a dupla revisora em "Revisado por".</li>
+  <li>Para aprovar, mude o Status para <b>Validada</b>. Em até 1 minuto ela está na planilha pública.</li>
+  <li>Nos celulares, ela aparece na próxima atualização (sozinha, a cada 10 minutos de uso com internet, ou na hora
+    pelo menu <span class="menu">⋮ › Atualizar agora</span> do app).</li>
+</ol>
+<p>Para tirar do jogo: mude para <b>Rejeitada</b> (ou de volta para Rascunho). Nada é apagado.</p>
+
+<h3>5.2. Acrescentar ou tirar uma turma</h3>
+<ol class="passos">
+  <li>Aba <b>Turmas</b> da Gestão: uma turma por linha na coluna A (ex.: 3º C).</li>
+  <li>Na célula <b>B2</b>, o número de duplas de cada turma.</li>
+  <li>Pronto: o formulário e o app se atualizam sozinhos.</li>
+</ol>
+
+<h3>5.3. Criar, editar ou desativar uma trilha</h3>
+<ol class="passos">
+  <li>Aba <b>Trilhas</b> da Gestão. Cada trilha começa na linha com o nome (coluna A), o subtítulo (B) e "Ativa" (C).
+    Nas linhas de baixo, com a coluna A vazia, um conceito por linha: o nome do conceito (D) e a definição (E).</li>
+  <li>Para preparar uma trilha nova com calma, deixe "Ativa" vazia.</li>
+  <li>Quando estiver pronta, mude "Ativa" para <b>Sim</b>: ela entra no formulário e no app.</li>
+  <li>Para tirar uma trilha do jogo, mude para <b>Não</b>. As questões e os pontos ficam guardados; <b>Sim</b> traz de volta.</li>
+</ol>
+<div class="caixa atencao"><b class="t">Não troque o nome de uma trilha (nem de uma carta ou falácia) que já está no jogo.</b>
+O nome é o que liga as questões e os pontos a ela. Se precisar, crie uma nova e desative a antiga.</div>
+<p>As cartas da Ágora (aba Cartas) e as falácias do Labirinto (aba Falácias) funcionam do mesmo jeito: uma por linha,
+com a coluna <b>Ativa</b> (Sim/Não).</p>
+
+<h3>5.4. Ver e mostrar o ranking</h3>
+<p>Abra a planilha "Ranking da escola". Para forçar uma atualização na hora: na Gestão, menu
+<span class="menu">Filósofos em Jogo › Atualizar o banco agora</span>.</p>
+
+<h3>5.5. Liberar a Ágora (nível 2), o Labirinto (nível 3) ou a Escola de Atenas (nível 4) para todos</h3>
+<p>Normalmente, a Ágora abre quando a dupla é Mestre em todas as trilhas, o Labirinto depois de 3 duelos na Ágora e a
+Escola de Atenas (o RPG) depois de 3 duelos no Labirinto. Para liberar para todas as duplas (numa aula especial, ou
+para testar): no script, mude <code>agoraLivre</code>, <code>labirintoLivre</code> e/ou <code>nivel4Livre</code> para
+<code>true</code>, salve e execute <code>atualizarConfiguracao</code>. Para voltar ao normal, <code>false</code> e
+execute de novo.</p>
+<p><b>A Escola de Atenas</b> é um RPG por turnos com os filósofos da Grécia antiga (Tales, Pitágoras, Heráclito,
+Parmênides, Empédocles, Demócrito, Sócrates, Platão e Aristóteles): cada um luta com os poderes da própria teoria. Antes do ataque especial, a dupla responde uma pergunta sobre o seu
+filósofo. Há uma campanha contra o computador e duelos entre duplas (num celular só ou em rede).</p>
+
+<h3>5.6. Zerar</h3>
+<p>No menu <span class="menu">Filósofos em Jogo</span> da Gestão:</p>
+<ul>
+  <li><b>Zerar a pontuação…</b>: todas as duplas voltam a zero; ranking e resumos recomeçam. As questões continuam.
+    Cada celular zera quando se atualizar.</li>
+  <li><b>Zerar tudo…</b> (é preciso escrever ZERAR): guarda uma cópia (planilha "Arquivo"), apaga questões, confrontos,
+    argumentos e resultados, zera a pontuação e põe de volta só os exemplos. Turmas e trilhas continuam.</li>
+</ul>
+<p>Os dois pedem confirmação. Pelo editor do script eles não funcionam, de propósito: só pelo menu.</p>
+
+<h3>5.7. Ver quantos celulares usam o app e desligar um celular</h3>
+<ol class="passos">
+  <li>Abra a planilha <b>Celulares</b>. O resumo do topo mostra quantos são.</li>
+  <li>Para desligar um celular, mude a coluna <b>Ativo</b> da linha dele para <b>Não</b>.</li>
+  <li>Na próxima vez que esse celular se atualizar (com internet), o app apaga as questões e mostra "Este celular foi
+    desativado pelo professor". Os pontos da dupla ficam guardados.</li>
+  <li>Para religar, mude para <b>Sim</b>: o app baixa tudo de novo e a dupla continua de onde parou.</li>
+</ol>
+<p><b>Liberar cada celular novo um por um:</b> no script, mude <code>celularesNovos</code> para <code>'pendente'</code>
+e execute <code>atualizarConfiguracao</code>. A partir daí, celular novo aparece como <b>Pendente</b> e só funciona
+depois que você mudar para <b>Sim</b>. Para voltar a liberar automaticamente, <code>'liberado'</code>.</p>
+<p>Use a coluna "Observação do professor" para anotar de quem é cada celular: o script não apaga.</p>
+
+<h3>5.9. Obrigar todos a usar a versão nova do app</h3>
+<p>Quando você mandar um app novo aos alunos, pode impedir que as versões antigas continuem baixando questões. No
+script, ponha a versão em <code>versaoMinima</code> (por exemplo <code>'1.4.3'</code>), salve e execute
+<code>atualizarConfiguracao</code>. Na próxima atualização, cada celular com versão mais antiga apaga as questões e
+mostra o aviso <b>"Esta versão do app está desatualizada"</b>, dizendo qual versão instalar. Os pontos continuam: é só
+instalar o app novo por cima. A planilha Celulares mostra, no topo, quantos ainda estão com versão antiga.</p>
+<div class="caixa atencao"><b class="t">As versões 1.4.0 a 1.4.2 não conhecem esse aviso.</b>
+Elas também param (o script as bloqueia pela planilha Celulares), mas mostram "desativado pelo professor".
+Versões anteriores à 1.4.0 não têm controle nenhum: não entregue esses arquivos.</div>
+
+<h3>5.8. Mudar pontos, patentes ou o número de questões por sessão</h3>
+<p>No bloco <code>CONFIG</code> do script (seção 2): mude, salve e execute <code>atualizarConfiguracao</code>.</p>
+
+<h2 class="quebra">6. Instalar do zero numa conta nova do Google</h2>
+<p>Use isto para levar o jogo para outra escola, outro professor ou outra conta. Leva uns 10 minutos.</p>
+
+<div class="caixa atencao"><b class="t">Use uma conta pessoal (@gmail.com), se puder.</b>
+Contas de escola ou de secretaria costumam bloquear o compartilhamento "qualquer pessoa com o link", e sem ele o
+app não consegue baixar as questões.</div>
+
+<h3>Parte 1: criar as planilhas</h3>
+<ol class="passos">
+  <li>No computador, abra <b>script.google.com</b> e entre com a conta que vai cuidar do jogo.</li>
+  <li>Clique em <span class="menu">Novo projeto</span>. Dê um nome no alto (ex.: "Filósofos em Jogo").</li>
+  <li>Apague o pouco texto que vem no editor. Abra o arquivo <code>FilosofosEmJogo.gs</code> (pasta
+    <code>planilha</code> do projeto), copie <b>tudo</b> (Ctrl+A, Ctrl+C) e cole no editor (Ctrl+V).</li>
+  <li>Salve (Ctrl+S). Se quiser, ajuste o <code>CONFIG</code> no começo (turmas iniciais, número de duplas).</li>
+  <li>Na lista de funções, escolha <code>instalar</code> e clique em <span class="menu">▶ Executar</span>.</li>
+  <li>O Google pede autorização: <span class="menu">Revisar permissões</span> › escolha a conta ›
+    <span class="menu">Avançado</span> › <span class="menu">Acessar Filósofos em Jogo (não seguro)</span> ›
+    <span class="menu">Permitir</span>. Aparece "não seguro" só porque o script é seu e não foi publicado: é normal.</li>
+  <li>Espere terminar (alguns minutos: ele cria tudo e envia os exemplos). O <b>Registro de execução</b> mostra os links.
+    Os mesmos links ficam na aba Leia-me da planilha "Filósofos em Jogo — Gestão", na pasta "Filósofos em Jogo" do Drive.</li>
+</ol>
+<p>Pronto: estão criadas a Gestão, a pública, o Ranking, a Celulares, os cinco formulários e as regras automáticas
+(o script já liga os "gatilhos" sozinho). As questões, confrontos e argumentos de exemplo já vêm aprovados.</p>
+
+<h3>Parte 2: ligar o app à planilha nova</h3>
+<p>O app que você já tem vem ligado à planilha da conta atual. Com uma conta nova, há dois jeitos:</p>
+<ul>
+  <li><b>Em cada celular:</b> no app, <span class="menu">⋮ › Configurar planilha</span> e cole o link da planilha
+    <b>pública</b> ("Filósofos em Jogo — Banco (público)") da conta nova.</li>
+  <li><b>Um app novo já ligado:</b> peça a quem cuida do código para gerar um APK com o endereço
+    da planilha nova embutido. Aí os alunos só instalam.</li>
+</ul>
+<div class="caixa nunca"><b class="t">No app, use sempre o link da planilha PÚBLICA.</b>
+Nunca o da Gestão, da Celulares ou do Ranking: essas são só suas, e o app não consegue lê-las.</div>
+
+<h3>Parte 3: entregar o app aos alunos</h3>
+<ol class="passos">
+  <li>Mande o arquivo do app (<code>filosofos-em-jogo-(versão).apk</code>, pasta <code>dist</code> do projeto) por
+    WhatsApp ou Google Drive.</li>
+  <li>No celular, o aluno toca no arquivo. O Android pede para <b>permitir instalar apps desta fonte</b>: permitir.</li>
+  <li>Ao abrir o app, a dupla escolhe a turma e o número. Pronto para jogar.</li>
+  <li>Mande também o link do formulário "Criar questão" (ou mostre que o app já abre o formulário pelo ⋮).</li>
+</ol>
+
+<h2>7. Quando sair uma versão nova do script</h2>
+<ol class="passos">
+  <li>Abra o projeto em script.google.com.</li>
+  <li>Apague tudo no editor e cole o <code>FilosofosEmJogo.gs</code> novo inteiro. Salve.</li>
+  <li>Execute <b><code>atualizarInstalacao</code></b>. Ela cria só o que faltar (abas, formulários e planilhas das
+    partes novas), conserta exemplos que ficaram em Rascunho, confere as regras automáticas e reaplica a configuração.
+    No fim, o Registro de execução diz o que foi feito e mostra os links.</li>
+  <li>Se aparecer "Parei para não estourar o tempo do Google", execute <code>atualizarInstalacao</code> de novo: ela
+    continua de onde parou. Pode executar quantas vezes quiser; nada é duplicado.</li>
+  <li>Feche e abra a planilha de Gestão para o menu se atualizar.</li>
+</ol>
+<p>As planilhas, as respostas e os gatilhos continuam: não é preciso instalar de novo.</p>
+
+<h2>8. Lista das funções do script</h2>
+<table>
+  <tr><th>Função</th><th>Quando usar</th></tr>
+  <tr><td><code>instalar</code></td><td>Só uma vez, na conta nova (seção 6). Se já estiver instalado, ela só mostra os links.</td></tr>
+  <tr><td><code>atualizarInstalacao</code></td><td>Depois de colar uma versão nova do script: cria o que faltar, conserta exemplos, confere tudo. É a única que você precisa executar a cada versão nova.</td></tr>
+  <tr><td><code>atualizarConfiguracao</code></td><td>Depois de mudar o CONFIG (pontos, patentes, liberar níveis, modo dos celulares).</td></tr>
+  <tr><td><code>mostrarLinks</code></td><td>Para ver os links de tudo no Registro de execução.</td></tr>
+  <tr><td><code>adicionarQuestoesDeTeste</code></td><td>Envia as 24 questões de exemplo (6 por trilha) e já aprova. Não repete as que já estão lá, e conserta exemplos que tenham ficado em Rascunho.</td></tr>
+  <tr><td><code>removerQuestoesDeTeste</code></td><td>Tira do jogo as questões de exemplo (ficam como Rejeitada).</td></tr>
+  <tr><td><code>adicionarAbaTurmas</code>, <code>adicionarAbaTrilhas</code>, <code>adicionarRanking</code></td><td>Para quem instalou uma versão antiga: criam a parte que falta.</td></tr>
+  <tr><td><code>adicionarAgora</code></td><td>Cria o formulário de confrontos e as abas da Ágora (nível 2), com os exemplos.</td></tr>
+  <tr><td><code>adicionarConfrontosDeExemplo</code></td><td>Envia de novo os confrontos de exemplo que faltarem.</td></tr>
+  <tr><td><code>adicionarLabirinto</code></td><td>Cria o formulário de argumentos e as abas do Labirinto (nível 3), com os exemplos.</td></tr>
+  <tr><td><code>adicionarArgumentosDeExemplo</code></td><td>Envia de novo os argumentos de exemplo que faltarem.</td></tr>
+  <tr><td><code>adicionarCelulares</code></td><td>Cria a planilha Celulares e começa o registro dos celulares.</td></tr>
+  <tr><td><code>atualizar</code></td><td>Roda sozinha (a cada envio, edição e 10 minutos). Pode executar à mão para forçar.</td></tr>
+</table>
+
+<p><b>O menu "Filósofos em Jogo" da planilha de Gestão</b> faz as tarefas mais comuns sem abrir o script:</p>
+<table>
+  <tr><th>Item do menu</th><th>O que faz</th></tr>
+  <tr><td>Atualizar o banco agora</td><td>Copia tudo para a pública e refaz resumos e ranking na hora.</td></tr>
+  <tr><td>Aplicar as turmas / trilhas / cartas da Ágora / falácias do Labirinto agora</td><td>Força a atualização depois de mexer nessas abas (normalmente é automático).</td></tr>
+  <tr><td>Ver os links</td><td>Mostra o link da planilha pública e do formulário dos alunos.</td></tr>
+  <tr><td>Zerar a pontuação… / Zerar tudo…</td><td>Seção 5.6. Pedem confirmação.</td></tr>
+</table>
+
+<h2>9. Problemas comuns</h2>
+<table>
+  <tr><th>O que aconteceu</th><th>O que fazer</th></tr>
+  <tr><td>A questão aprovada não aparece no app</td><td>Confira se o Status está <b>Validada</b> e se a trilha está Ativa = Sim. No app, <span class="menu">⋮ › Atualizar agora</span> (precisa de internet).</td></tr>
+  <tr><td>Questões de exemplo ficaram em Rascunho</td><td>Execute <code>adicionarQuestoesDeTeste</code> de novo: ela aprova as que ficaram para trás, sem repetir.</td></tr>
+  <tr><td>O menu "Filósofos em Jogo" não aparece</td><td>Feche e abra a planilha de Gestão. Ele só aparece nela.</td></tr>
+  <tr><td>"Este app não foi verificado" ao executar</td><td>É normal (o script é seu): Avançado › Acessar Filósofos em Jogo › Permitir.</td></tr>
+  <tr><td>O app diz que a planilha não está aberta para leitura</td><td>A planilha pública precisa estar em Compartilhar › "Qualquer pessoa com o link" › Leitor. Contas de escola podem bloquear isso.</td></tr>
+  <tr><td>Um celular não aparece na planilha Celulares</td><td>Ele só se registra quando o app se atualiza com internet. Peça para abrir o app e tocar em ⋮ › Atualizar agora.</td></tr>
+  <tr><td>"Zerar" pelo editor do script dá erro</td><td>É de propósito: use o menu da planilha de Gestão, que pede confirmação.</td></tr>
+  <tr><td>Mudei o CONFIG e nada mudou</td><td>Salve (Ctrl+S) e execute <code>atualizarConfiguracao</code>. Depois, no app, ⋮ › Atualizar agora.</td></tr>
+  <tr><td>A dupla não chega a Mestre</td><td>Com poucas questões por trilha, é preciso repetir sessões (repetidas valem metade). Mais questões dos alunos resolvem; ou baixe as patentes no CONFIG.</td></tr>
+</table>
+
+<h2>10. Palavras que aparecem neste guia</h2>
+<table>
+  <tr><td style="width:28%"><b>Script</b></td><td>Um pequeno programa que fica na sua conta do Google e faz o trabalho repetitivo sozinho.</td></tr>
+  <tr><td><b>Função</b></td><td>Uma tarefa do script com nome próprio (ex.: <code>instalar</code>). Você escolhe e clica em Executar.</td></tr>
+  <tr><td><b>Gatilho</b></td><td>Uma regra que faz o script rodar sozinho (quando chega um formulário, quando você edita, a cada 10 minutos).</td></tr>
+  <tr><td><b>Aba</b></td><td>Cada folha de uma planilha (os nomes ficam embaixo da tela).</td></tr>
+  <tr><td><b>Planilha pública</b></td><td>A que qualquer pessoa com o link pode ver (mas não editar). É dela que o app baixa.</td></tr>
+  <tr><td><b>APK</b></td><td>O arquivo de instalação de um aplicativo Android, que se manda por WhatsApp ou Drive.</td></tr>
+  <tr><td><b>Status</b></td><td>A situação de uma questão: Rascunho, Em revisão, Validada (no jogo) ou Rejeitada.</td></tr>
+  <tr><td><b>Dupla</b></td><td>Os dois alunos que jogam juntos. O progresso é guardado por dupla.</td></tr>
+</table>
+
+<div class="rodape">
+  <b>Filósofos em Jogo</b>. Alexandre Ferreira (ab4kzcmju@mozmail.com): criação do jogo (mecânicas, trilhas,
+  questões, conquistas, Ágora, Labirinto dos Sofistas e o RPG Escola de Atenas) e revisão de questões. Jesus Pearce
+  (jesuspearce55@gmail.com): ideia do aplicativo, criação e revisão de questões; produto educacional da sua
+  pesquisa de mestrado. Licença Creative Commons Atribuição-NãoComercial (CC BY-NC). A lista de falácias do
+  Labirinto dos Sofistas se baseia no projeto "Your Logical Fallacy Is" (CC BY-NC). Guia de 24/10/2026, versão
+  1.6.1 do app. Gerado por <code>ferramentas/guia/gerar.sh</code>.
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+falacia,argumento,explicacao,id,autor
+espantalho,"— A professora disse que devemos usar menos o celular. — Então ela quer que a gente viva sem tecnologia, como no século passado? Que absurdo!",Ninguém propôs viver sem tecnologia: a proposta foi exagerada para ficar fácil de atacar.,A0001,Dupla 1 · 1º A
+espantalho,"— Acho que o grêmio deveria gastar menos com festas. — Ah, então você odeia diversão e quer uma escola triste!",Gastar menos com festas não é odiar diversão: o argumento foi distorcido.,A0002,Dupla 1 · 1º A
+falsa-causa,"Toda vez que uso meu tênis azul, meu time ganha. Esse tênis dá sorte.",Acontecer junto não prova causa: o resultado do jogo não depende do tênis.,A0003,Dupla 1 · 1º A
+falsa-causa,"Depois que a cantina passou a vender suco natural, as notas da turma caíram. O suco atrapalha os estudos.","Uma coisa veio depois da outra, mas nada mostra que uma causou a outra.",A0004,Dupla 1 · 1º A
+apelo-a-emocao,"Se você não me emprestar o trabalho para copiar, eu vou ficar arrasado, e a culpa vai ser sua.",A tristeza ameaçada não é uma razão para que copiar seja certo.,A0005,Dupla 1 · 1º A
+apelo-a-emocao,"Pense nos gatinhos abandonados! Por isso, compre este refrigerante, que tem um gatinho no rótulo.",O carinho pelos gatinhos não diz nada sobre o refrigerante.,A0006,Dupla 1 · 1º A
+falacia-da-falacia,"Seu argumento para reciclar foi um apelo à emoção. Logo, reciclar não serve para nada.",O argumento ruim não torna falso que reciclar pode ser bom por outras razões.,A0007,Dupla 1 · 1º A
+falacia-da-falacia,O colega citou um site errado para dizer que a Terra gira em torno do Sol. Então a Terra não gira em torno do Sol.,Errar a fonte não torna a afirmação falsa.,A0008,Dupla 1 · 1º A
+ladeira-escorregadia,"Se deixarmos usar boné na sala, logo vão querer vir de pijama, depois vão dormir na aula, e a escola vai acabar.",Nada mostra que o boné levaria a essa cadeia de desastres.,A0009,Dupla 1 · 1º A
+ladeira-escorregadia,"Se eu deixar meu irmão jogar videogame uma hora por dia, ele vai largar a escola e nunca vai arrumar emprego.","Cada passo da cadeia é suposto, não demonstrado.",A0010,Dupla 1 · 1º A
+ad-hominem,Por que ouvir a opinião do João sobre a horta da escola? Ele nem sabe se vestir direito.,O jeito de se vestir não tem nada a ver com a qualidade da proposta.,A0011,Dupla 1 · 1º A
+ad-hominem,"Ela defende mais ciclovias, mas é muito chata. Então está errada.","Ser chata ou não, não muda se o argumento é bom.",A0012,Dupla 1 · 1º A
+tu-quoque,"— Você não devia jogar lixo no chão. — Ah, mas você também jogou ontem!","Mesmo que o outro tenha jogado, jogar lixo no chão continua errado.",A0013,Dupla 1 · 1º A
+tu-quoque,"Meu tio diz que fumar faz mal, mas ele fuma. Então não deve fazer tão mal assim.",A atitude do tio não muda os fatos sobre o cigarro.,A0014,Dupla 1 · 1º A
+incredulidade-pessoal,Não consigo imaginar como um avião tão pesado voa. Deve ser algum truque.,Não entender como algo funciona não prova que é falso.,A0015,Dupla 1 · 1º A
+incredulidade-pessoal,É impossível que as estrelas estejam tão longe: eu não consigo nem imaginar essa distância.,A dificuldade de imaginar não é argumento contra as evidências.,A0016,Dupla 1 · 1º A
+alegacao-especial,"Eu sei que a regra é entregar no prazo, mas no meu caso é diferente, porque eu sou criativo.",Criar uma exceção sem razão válida é fugir da regra que vale para todos.,A0017,Dupla 1 · 1º A
+alegacao-especial,"O vidente errou de novo, mas foi porque havia gente descrente na sala atrapalhando a energia.",A desculpa inventada protege a ideia de qualquer teste.,A0018,Dupla 1 · 1º A
+pergunta-capciosa,Você já parou de colar nas provas?,"Responder ""sim"" ou ""não"" admite que a pessoa colava.",A0019,Dupla 1 · 1º A
+pergunta-capciosa,Por que você sempre chega atrasado de propósito?,A pergunta já supõe que é sempre e que é de propósito.,A0020,Dupla 1 · 1º A
+inversao-do-onus-da-prova,Existe um fantasma no laboratório de ciências. Prove que não existe!,Quem afirma que existe é quem precisa provar.,A0021,Dupla 1 · 1º A
+inversao-do-onus-da-prova,Ninguém provou que esse chá não cura gripe. Então ele cura.,Falta de prova contra não é prova a favor.,A0022,Dupla 1 · 1º A
+ambiguidade,"O anúncio diz ""até 70% de desconto"". Só um produto tinha 70%; o resto, 5%.","O ""até"" esconde que quase tudo tem desconto pequeno.",A0023,Dupla 1 · 1º A
+ambiguidade,— Você prometeu que ia arrumar o quarto. — E arrumei: arrumei um jeito de deixar para amanhã.,"Joga-se com o sentido de ""arrumar"" para fugir da promessa.",A0024,Dupla 1 · 1º A
+falacia-do-apostador,Deu cara cinco vezes seguidas na moeda. Agora tem que dar coroa!,Cada lançamento é independente: a chance continua sendo de 50%.,A0025,Dupla 1 · 1º A
+falacia-do-apostador,"Esse número não sai na loteria há meses, então está quase saindo.","O sorteio não ""lembra"" dos anteriores.",A0026,Dupla 1 · 1º A
+apelo-ao-povo,"Esse vídeo tem milhões de visualizações, então tudo o que ele diz é verdade.",Popularidade não é prova de verdade.,A0027,Dupla 1 · 1º A
+apelo-ao-povo,"Todo mundo da turma cola, então colar não é errado.",Muita gente fazer algo não torna isso certo.,A0028,Dupla 1 · 1º A
+apelo-a-autoridade,Um jogador de futebol famoso disse que esse suplemento acaba com a ansiedade. Então acaba.,"O jogador não é especialista no assunto, e fama não é prova.",A0029,Dupla 1 · 1º A
+apelo-a-autoridade,"O apresentador de TV disse que a vacina não funciona, e ele é muito inteligente.",Ser inteligente ou famoso não substitui as pesquisas sobre a vacina.,A0030,Dupla 1 · 1º A
+composicao-e-divisao,"Cada jogador do time é ótimo, então o time vai ser ótimo.","Ótimos jogadores podem formar um time ruim, se não jogam juntos.",A0031,Dupla 1 · 1º A
+composicao-e-divisao,"Essa escola é a melhor da cidade, então todo aluno dela é ótimo em tudo.",O que vale para a escola não vale necessariamente para cada aluno.,A0032,Dupla 1 · 1º A
+nenhum-escoces-de-verdade,— Nenhum gamer de verdade joga no celular. — Meu primo é gamer e joga no celular. — Então ele não é gamer de verdade.,"A definição de ""gamer"" foi mudada só para salvar a afirmação.",A0033,Dupla 1 · 1º A
+nenhum-escoces-de-verdade,Nenhum brasileiro de verdade deixa de gostar de futebol.,"Quem não gosta é excluído do grupo sem razão, só para a frase continuar verdadeira.",A0034,Dupla 1 · 1º A
+falacia-genetica,"Essa ideia de fazer uma horta veio da turma do 2º B, então deve ser ruim.",De onde a ideia veio não diz se ela é boa.,A0035,Dupla 1 · 1º A
+falacia-genetica,"Esse remédio foi descoberto por acaso, então não pode ser confiável.",A origem acidental não muda a eficácia comprovada.,A0036,Dupla 1 · 1º A
+falso-dilema,"Ou você está comigo, ou está contra mim.","Há outras posições possíveis: concordar em parte, ficar neutro…",A0037,Dupla 1 · 1º A
+falso-dilema,"Ou a gente proíbe o celular na escola, ou ninguém vai aprender nada.","Existem regras intermediárias, como usar o celular só em atividades.",A0038,Dupla 1 · 1º A
+raciocinio-circular,"Esse livro é o mais confiável de todos, porque está escrito nele que ele é o mais confiável.",A conclusão aparece escondida na prova.,A0039,Dupla 1 · 1º A
+raciocinio-circular,Ele é o melhor líder porque ninguém lidera melhor do que ele.,"Repete-se a conclusão com outras palavras, sem dar razão.",A0040,Dupla 1 · 1º A
+apelo-a-natureza,"Esse chá é natural, então não pode fazer mal.",Muita coisa natural faz mal: ser natural não garante ser seguro.,A0041,Dupla 1 · 1º A
+apelo-a-natureza,"Óculos são artificiais, então não deveríamos usar.",Ser artificial não torna algo ruim.,A0042,Dupla 1 · 1º A
+falacia-anedotica,Meu avô fumou a vida inteira e viveu até os 95 anos. Então cigarro não faz mal.,Um caso isolado não derruba estudos feitos com milhares de pessoas.,A0043,Dupla 1 · 1º A
+falacia-anedotica,Uma amiga estudou só na véspera e passou. Então não precisa estudar antes.,Uma experiência não vale como regra.,A0044,Dupla 1 · 1º A
+atirador-do-texas,Essa bala de goma deixa as pessoas saudáveis: veja estas três pessoas saudáveis que comem a bala!,Escolheram só os casos que combinam e ignoraram todos os outros.,A0045,Dupla 1 · 1º A
+atirador-do-texas,Meu horóscopo acertou que eu teria uma surpresa esta semana: ganhei um lanche!,"Lembra-se só do ""acerto"" vago e esquece-se tudo o que não aconteceu.",A0046,Dupla 1 · 1º A
+meio-termo,"Uma pessoa diz que 2 + 2 = 4; outra, que é 6. Então a verdade deve ser 5.",O meio entre uma verdade e um erro não é verdade.,A0047,Dupla 1 · 1º A
+meio-termo,"Uns dizem que as vacinas são seguras, outros que são perigosas. Então elas devem ser mais ou menos seguras.",O meio-termo não substitui as evidências.,A0048,Dupla 1 · 1º A
+apelo-ao-povo,"Todo mundo no grupo da sala acha isso, então é verdade.",Muita gente acreditar não torna verdade.,A0049,Dupla 5 · 3º A

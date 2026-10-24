@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gerado por ferramentas/insignias/gerar.py; ícone da falácia; a cor vem de CartaView (tint) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:pathData="M7 27 H41 V29.6 H7 Z" android:fillColor="#FFFFFFFF" />
+    <path android:pathData="M2.40 28.30 a4.60 4.60 0 1 0 9.20 0 a4.60 4.60 0 1 0 -9.20 0 Z M36.40 28.30 a4.60 4.60 0 1 0 9.20 0 a4.60 4.60 0 1 0 -9.20 0 Z" android:fillColor="#FFFFFFFF" />
+    <path android:pathData="M24 24.4 L18.6 13.6 H29.4 Z" android:fillColor="#FFFFFFFF" />
+</vector>

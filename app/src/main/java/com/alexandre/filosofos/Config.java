@@ -54,6 +54,30 @@ public final class Config {
     /** Ágora (nível 2): abas públicas do baralho e o formulário de confrontos */
     public String cartasGid = "", confrontosGid = "", sintesesGid = "", formConfrontos = "";
     public final Map<String, String> camposConfrontos = new LinkedHashMap<>();
+    /** Labirinto dos Sofistas (nível 3): abas públicas das falácias e o formulário de argumentos */
+    public String falaciasGid = "", argumentosGid = "", formArgumentos = "";
+    public final Map<String, String> camposArgumentos = new LinkedHashMap<>();
+    /** registro dos celulares (planilha "Celulares" do professor) e os celulares desativados */
+    public String formRegistro = "";
+    public final Map<String, String> camposRegistro = new LinkedHashMap<>();
+    public final java.util.Set<String> bloqueados = new java.util.HashSet<>();
+    /** modo pendente: só os celulares liberados (Sim na planilha) funcionam */
+    public boolean celularesPendentes;
+    public final java.util.Set<String> liberados = new java.util.HashSet<>();
+    /** celulares marcados Pendente na planilha (esperam em qualquer modo) */
+    public final java.util.Set<String> pendentes = new java.util.HashSet<>();
+    /** versão mínima do app pedida pelo professor (vazia = qualquer uma) */
+    public String versaoMinima = "";
+    /** duelos concluídos na Ágora para liberar o Labirinto */
+    public int duelosNivel3 = 3;
+    /** o professor liberou o Labirinto (nível 3) para todas as duplas */
+    public boolean labirintoLivre;
+    /** duelos concluídos no Labirinto para liberar a Escola de Atenas (nível 4, o RPG) */
+    public int duelosNivel4 = 3;
+    /** o professor liberou a Escola de Atenas para todas as duplas */
+    public boolean nivel4Livre;
+    /** Escola de Atenas: turnos de espera depois de um golpe simples */
+    public int esperaGolpe = 3;
     public int rodadas = 6;
     /** porcentagem dos pontos que vale a nova tentativa depois de errar */
     public int novaTentativa = 50;
@@ -85,10 +109,32 @@ public final class Config {
                 case "sinteses_gid": c.sintesesGid = v1; break;
                 case "form_confrontos": c.formConfrontos = v1; break;
                 case "campo_confrontos": c.camposConfrontos.put(v1, v2); break;
+                case "falacias_gid": c.falaciasGid = v1; break;
+                case "argumentos_gid": c.argumentosGid = v1; break;
+                case "form_argumentos": c.formArgumentos = v1; break;
+                case "campo_argumentos": c.camposArgumentos.put(v1, v2); break;
+                case "form_registro": c.formRegistro = v1; break;
+                case "campo_registro": c.camposRegistro.put(v1, v2); break;
+                case "bloqueado":
+                    if (!v1.isEmpty()) c.bloqueados.add(v1);
+                    break;
+                case "celulares_novos": c.celularesPendentes = v1.equalsIgnoreCase("pendente"); break;
+                case "liberado":
+                    if (!v1.isEmpty()) c.liberados.add(v1);
+                    break;
+                case "pendente":
+                    if (!v1.isEmpty()) c.pendentes.add(v1);
+                    break;
+                case "versao_minima": c.versaoMinima = v1; break;
+                case "duelos_nivel3": c.duelosNivel3 = inteiro(v1, 3); break;
+                case "labirinto_livre": c.labirintoLivre = sim(v1); break;
+                case "duelos_nivel4": c.duelosNivel4 = inteiro(v1, 3); break;
+                case "nivel4_livre": c.nivel4Livre = sim(v1); break;
+                case "espera_golpe": c.esperaGolpe = inteiro(v1, 3); break;
                 case "rodadas": c.rodadas = inteiro(v1, 6); break;
                 case "nova_tentativa": c.novaTentativa = inteiro(v1, 50); break;
                 case "repetida": c.repetida = inteiro(v1, 50); break;
-                case "agora_livre": c.agoraLivre = v1.equalsIgnoreCase("sim") || v1.equals("1") || v1.equalsIgnoreCase("true"); break;
+                case "agora_livre": c.agoraLivre = sim(v1); break;
                 case "duplas": c.duplas = inteiro(v1, 20); break;
                 case "pontos_nivel": c.pontosNivel.put(inteiro(v1, 1), inteiro(v2, 40)); break;
                 case "patente":
@@ -113,6 +159,26 @@ public final class Config {
         }
         c.patentes.sort((a, b) -> Integer.compare(a.minimo, b.minimo));
         return c;
+    }
+
+    /** Compara versões como "1.4.10" e "1.4.3", número a número; negativo se a for mais antiga. */
+    public static int compararVersoes(String a, String b) {
+        String[] x = a.trim().split("\\."), y = b.trim().split("\\.");
+        for (int i = 0; i < Math.max(x.length, y.length); i++) {
+            int u = i < x.length ? inteiro(x[i].replaceAll("\\D", ""), 0) : 0;
+            int v = i < y.length ? inteiro(y[i].replaceAll("\\D", ""), 0) : 0;
+            if (u != v) return Integer.compare(u, v);
+        }
+        return 0;
+    }
+
+    /** Esta versão do app está abaixo da mínima pedida na Config. */
+    public boolean versaoAntiga(String versaoDoApp) {
+        return !versaoMinima.isEmpty() && !versaoDoApp.isEmpty() && compararVersoes(versaoDoApp, versaoMinima) < 0;
+    }
+
+    private static boolean sim(String v) {
+        return v.equalsIgnoreCase("sim") || v.equals("1") || v.equalsIgnoreCase("true");
     }
 
     private static int inteiro(String s, int padrao) {
@@ -162,6 +228,23 @@ public final class Config {
         preencher(u, camposQuestoes.get("dupla"), dupla > 0 ? String.valueOf(dupla) : "");
         preencher(u, camposQuestoes.get("trilha"), trilha);
         if (trilha != null) preencher(u, camposQuestoes.get("conceito:" + trilha), conceito);
+        return u.toString();
+    }
+
+    public boolean temFormRegistro() {
+        return !formRegistro.isEmpty() && !camposRegistro.isEmpty();
+    }
+
+    public boolean temFormArgumentos() {
+        return !formArgumentos.isEmpty();
+    }
+
+    /** Link do formulário de argumentos do Labirinto com turma e dupla preenchidas. */
+    public String linkCriarArgumento(String turma, int dupla) {
+        StringBuilder u = new StringBuilder(formArgumentos);
+        u.append(formArgumentos.contains("?") ? "&" : "?").append("usp=pp_url");
+        preencher(u, camposArgumentos.get("turma"), turma);
+        preencher(u, camposArgumentos.get("dupla"), dupla > 0 ? String.valueOf(dupla) : "");
         return u.toString();
     }
 

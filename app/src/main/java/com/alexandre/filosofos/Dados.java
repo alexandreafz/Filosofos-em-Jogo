@@ -70,7 +70,7 @@ public final class Dados {
         if (id == null && !s.isEmpty()) return false;
         prefs.edit().putString("planilha", id == null ? "" : id).apply();
         for (String f : new String[]{"config.csv", "banco.csv", "progresso.csv", "cartas.csv", "confrontos.csv",
-                "sinteses.csv"}) {
+                "sinteses.csv", "falacias.csv", "argumentos.csv"}) {
             new File(ctx.getFilesDir(), f).delete();
         }
         atualizadoEm = 0;
@@ -78,8 +78,29 @@ public final class Dados {
         return true;
     }
 
+    /**
+     * Um resumo do que está guardado (arquivos baixados e estado do celular), para a tela saber se a
+     * atualização trouxe algo novo e só então se redesenhar.
+     */
+    public String assinatura() {
+        StringBuilder s = new StringBuilder();
+        for (String f : new String[]{"config.csv", "banco.csv", "progresso.csv", "cartas.csv", "confrontos.csv",
+                "sinteses.csv", "falacias.csv", "argumentos.csv"}) {
+            String c = lerArquivo(f);
+            s.append(c == null ? 0 : c.hashCode()).append('|');
+        }
+        return s.append(desativado()).append(prefs.getString("parado", "")).toString();
+    }
+
     /** Lê o que já está no celular (cache ou exemplo). Rápido; pode rodar na tela. */
     public void carregar() {
+        if (desativado()) {
+            config = new Config();
+            banco = new ArrayList<>();
+            progressoDaPlanilha.clear();
+            atualizadoEm = 0;
+            return;
+        }
         if (exemplo()) {
             config = Config.ler(asset("exemplo/config.csv"));
             banco = Questao.lerBanco(asset("exemplo/banco.csv"));
@@ -93,15 +114,30 @@ public final class Dados {
         atualizadoEm = prefs.getLong("atualizado", 0);
     }
 
-    /** Baixa Config, Banco e Progresso da planilha. Rede: rodar fora da tela. */
+    /**
+     * Baixa Config, Banco e Progresso da planilha. Rede: rodar fora da tela. Se o professor desativou
+     * este celular (planilha Celulares, Ativo = Não), apaga o conteúdo baixado e não baixa mais nada;
+     * os pontos das duplas ficam guardados para quando ele for reativado.
+     */
     public void baixar() throws IOException {
         if (exemplo()) return;
         String id = planilhaId();
         String cfg = baixar(String.format(EXPORTAR, id, "0"));
         Config c = Config.ler(cfg);
+        String parado = c.versaoAntiga(versaoDoApp()) ? "versao" : bloqueado(c, idCelular()) ? "desativado"
+                : pendente(c, idCelular()) ? "pendente" : null;
+        if (parado != null) {
+            apagarConteudo();
+            prefs.edit().putBoolean("desativado", true).putString("parado", parado)
+                    .putString("versao_minima", c.versaoMinima).apply();
+            registrar(c);
+            carregar();
+            return;
+        }
         if (c.trilhas.isEmpty() || c.bancoGid.isEmpty()) {
             throw new IOException("A planilha não tem a aba Config do Filósofos em Jogo. Confira o link.");
         }
+        prefs.edit().remove("desativado").remove("parado").apply();
         String b = baixar(String.format(EXPORTAR, id, c.bancoGid));
         String p = c.progressoGid.isEmpty() ? "" : baixar(String.format(EXPORTAR, id, c.progressoGid));
         gravarArquivo("config.csv", cfg);
@@ -116,9 +152,114 @@ public final class Dados {
             gravarArquivo("confrontos.csv", co);
             gravarArquivo("sinteses.csv", si);
         }
+        // Labirinto: as falácias (do professor) e os argumentos validados
+        if (!c.falaciasGid.isEmpty() && !c.argumentosGid.isEmpty()) {
+            gravarArquivo("falacias.csv", baixar(String.format(EXPORTAR, id, c.falaciasGid)));
+            gravarArquivo("argumentos.csv", baixar(String.format(EXPORTAR, id, c.argumentosGid)));
+        }
         if (deveZerar(prefs.getString("codigo", null), c.codigo)) zerarDuplas();
         prefs.edit().putLong("atualizado", System.currentTimeMillis()).putString("codigo", c.codigo).apply();
+        registrar(c);
         carregar();
+    }
+
+    // ---------------------------------------------------------------- celular (registro e desativação)
+
+    static boolean bloqueado(Config c, String idCelular) {
+        return c.bloqueados.contains(idCelular);
+    }
+
+    /** Modo pendente da planilha Celulares: o celular ainda não foi liberado (Sim) pelo professor. */
+    static boolean pendente(Config c, String idCelular) {
+        return c.pendentes.contains(idCelular) || (c.celularesPendentes && !c.liberados.contains(idCelular));
+    }
+
+    /** Parado porque esta versão do app é mais antiga que a mínima pedida pelo professor. */
+    public boolean versaoAntiga() {
+        return "versao".equals(prefs.getString("parado", ""));
+    }
+
+    public String versaoMinimaPedida() {
+        return prefs.getString("versao_minima", "");
+    }
+
+    public String versaoDoApp() {
+        try {
+            return ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).versionName;
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return "";
+        }
+    }
+
+    /** true se está parado esperando a liberação (pendente); false se foi desativado. */
+    public boolean esperandoLiberacao() {
+        return "pendente".equals(prefs.getString("parado", ""));
+    }
+
+    /** O professor desativou este celular (até ele reativar e o app se atualizar). */
+    public boolean desativado() {
+        return prefs.getBoolean("desativado", false);
+    }
+
+    /** Identificação do celular: o ANDROID_ID (fica igual se o app for reinstalado; muda se formatar). */
+    public String idCelular() {
+        String id = null;
+        try {
+            id = android.provider.Settings.Secure.getString(ctx.getContentResolver(),
+                    android.provider.Settings.Secure.ANDROID_ID);
+        } catch (RuntimeException ignorado) {
+            // sem acesso: usa um código guardado
+        }
+        if (id == null || id.isEmpty()) {
+            id = prefs.getString("celular", null);
+            if (id == null) {
+                id = java.util.UUID.randomUUID().toString();
+                prefs.edit().putString("celular", id).apply();
+            }
+        }
+        return id;
+    }
+
+    /** Apaga o que veio da planilha (questões, Config, baralhos). Os pontos das duplas ficam. */
+    private void apagarConteudo() {
+        for (String f : new String[]{"config.csv", "banco.csv", "progresso.csv", "cartas.csv", "confrontos.csv",
+                "sinteses.csv", "falacias.csv", "argumentos.csv"}) {
+            new File(ctx.getFilesDir(), f).delete();
+        }
+        prefs.edit().remove("atualizado").apply();
+    }
+
+    /**
+     * Avisa a planilha Celulares que este celular usa o app (no máximo a cada 6 horas, ou quando muda
+     * a versão, a dupla ou o estado). Sem dados pessoais: código, modelo, versões, turma e dupla.
+     */
+    private void registrar(Config c) {
+        if (!c.temFormRegistro()) return;
+        String versao = versaoDoApp();
+        String estado = !desativado() ? "ativo" : versaoAntiga() ? "versao antiga" : esperandoLiberacao() ? "pendente"
+                : "desativado";
+        String chave = versao + "|" + turma() + "|" + numeroDupla() + "|" + estado;
+        long ultimo = prefs.getLong("registrado", 0);
+        if (chave.equals(prefs.getString("registro", "")) && System.currentTimeMillis() - ultimo < 6 * 3600 * 1000L) return;
+        Map<String, String> v = new LinkedHashMap<>();
+        v.put("celular", idCelular());
+        v.put("modelo", android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL);
+        v.put("android", android.os.Build.VERSION.RELEASE);
+        v.put("versao", versao);
+        v.put("turma", turma());
+        v.put("dupla", numeroDupla() == 0 ? "" : String.valueOf(numeroDupla()));
+        v.put("estado", estado);
+        Map<String, String> campos = new LinkedHashMap<>();
+        for (Map.Entry<String, String> e : v.entrySet()) {
+            String entrada = c.camposRegistro.get(e.getKey());
+            if (entrada != null && !entrada.isEmpty()) campos.put(entrada, e.getValue());
+        }
+        try {
+            postar(c.formRegistro, campos);
+            prefs.edit().putLong("registrado", System.currentTimeMillis()).putString("registro", chave).apply();
+        } catch (IOException ignorado) {
+            // tenta na próxima atualização
+        }
     }
 
     /**
@@ -175,6 +316,23 @@ public final class Dados {
             }
         }
         return Baralho.ler(asset("baralho/cartas.csv"), asset("baralho/confrontos.csv"), asset("baralho/sinteses.csv"));
+    }
+
+    /** O baralho do Labirinto dos Sofistas: o da turma (2 falácias ou mais) ou o que vem no app. */
+    public Baralho falacias() {
+        if (!exemplo()) {
+            Baralho b = Baralho.lerFalacias(lerArquivo("falacias.csv"), lerArquivo("argumentos.csv"));
+            if (b.cartas.size() >= 2) {
+                b.daTurma = true;
+                return b;
+            }
+        }
+        return Baralho.lerFalacias(asset("falacias/falacias.csv"), asset("falacias/argumentos.csv"));
+    }
+
+    /** O baralho do nível: 2 = Ágora, 3 = Labirinto dos Sofistas. */
+    public Baralho baralho(int nivel) {
+        return nivel == 3 ? falacias() : baralho();
     }
 
     public List<Questao> questoes(String trilha) {

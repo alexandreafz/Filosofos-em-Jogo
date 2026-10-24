@@ -8,7 +8,10 @@ import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** Uma carta do baralho na tela: disco com a inicial na cor da corrente, filósofo, corrente e tese. */
+/**
+ * Uma carta do baralho na tela: disco na cor da corrente (ou da categoria da falácia), com a inicial
+ * do filósofo ou o ícone da falácia; o nome, a corrente (categoria) e a tese (definição).
+ */
 final class CartaView {
     private CartaView() {
     }
@@ -21,17 +24,31 @@ final class CartaView {
 
         LinearLayout topo = new LinearLayout(c);
         topo.setGravity(Gravity.CENTER_VERTICAL);
-        TextView inicial = Ui.titulo(c, 20, carta.filosofo.substring(0, 1));
-        inicial.setTextColor(0xFF141A33);
-        inicial.setGravity(Gravity.CENTER);
         GradientDrawable disco = new GradientDrawable();
         disco.setShape(GradientDrawable.OVAL);
         disco.setColor(cor);
-        inicial.setBackground(disco);
-        int lado = Ui.dp(c, 42);
+        int lado = Ui.dp(c, completa ? 48 : 42);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(lado, lado);
         lp.rightMargin = Ui.dp(c, 12);
-        topo.addView(inicial, lp);
+        // falácia com ícone próprio (ferramentas/labirinto/icones.py); senão, a inicial do nome
+        int icone = c.getResources().getIdentifier("falacia_" + carta.id.replace('-', '_'), "drawable",
+                c.getPackageName());
+        if (icone != 0) {
+            android.widget.FrameLayout f = new android.widget.FrameLayout(c);
+            f.setBackground(disco);
+            android.widget.ImageView img = new android.widget.ImageView(c);
+            img.setImageResource(icone);
+            img.setColorFilter(0xFF141A33, android.graphics.PorterDuff.Mode.SRC_IN);
+            int s = Math.round(lado * 0.72f);
+            f.addView(img, new android.widget.FrameLayout.LayoutParams(s, s, Gravity.CENTER));
+            topo.addView(f, lp);
+        } else {
+            TextView inicial = Ui.titulo(c, 20, carta.filosofo.substring(0, 1));
+            inicial.setTextColor(0xFF141A33);
+            inicial.setGravity(Gravity.CENTER);
+            inicial.setBackground(disco);
+            topo.addView(inicial, lp);
+        }
 
         LinearLayout nomes = new LinearLayout(c);
         nomes.setOrientation(LinearLayout.VERTICAL);
@@ -44,7 +61,7 @@ final class CartaView {
 
         TextView tese = Ui.texto(c, completa ? 17 : 16, R.color.texto);
         tese.setTypeface(Typeface.create(Typeface.SERIF, Typeface.ITALIC));
-        tese.setText("“" + carta.tese + "”");
+        tese.setText(icone != 0 ? carta.tese : "“" + carta.tese + "”");
         tese.setPadding(0, Ui.dp(c, 10), 0, 0);
         cartao.addView(tese);
 

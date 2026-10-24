@@ -58,4 +58,15 @@ public class ConfigTest {
         assertEquals("https://docs.google.com/forms/d/e/XYZ/viewform?usp=pp_url&entry.1=1%C2%BA+B&entry.3=Kant",
                 c.linkCriarQuestao("1º B", 0, "Kant", null));
     }
+
+    @Test
+    public void versaoMinima() {
+        assertTrue(Config.compararVersoes("1.4.2", "1.4.3") < 0);
+        assertTrue(Config.compararVersoes("1.4.10", "1.4.3") > 0);
+        assertEquals(0, Config.compararVersoes("1.4", "1.4.0"));
+        Config c = Config.ler("versao_minima,1.4.3\n");
+        assertTrue(c.versaoAntiga("1.4.2"));
+        assertTrue(!c.versaoAntiga("1.4.3") && !c.versaoAntiga("2.0"));
+        assertTrue(!Config.ler("versao_minima,\n").versaoAntiga("1.0.0"));   // vazia: qualquer versão
+    }
 }

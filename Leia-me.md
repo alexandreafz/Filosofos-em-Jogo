@@ -93,6 +93,40 @@ o app baixa junto com o banco. Sem baralho da turma (menos de 2 cartas), a Ágor
 app. Os 12 confrontos e as 9 sínteses de hoje entram como exemplo (`adicionarConfrontosDeExemplo`,
 sem repetir). Instalação existente: colar o script e executar **`adicionarAgora`** uma vez.
 
+**Labirinto dos Sofistas (nível 3) pela planilha:** o mesmo caminho. Os alunos escrevem
+**argumentos falaciosos** (uma fala que comete uma falácia, e por que é essa falácia) no formulário
+**"Labirinto: criar argumento"**, aberto pelo botão "Criar um argumento falacioso" dentro do
+Labirinto. Eles chegam na aba **Argumentos** da Gestão (IDs A0001…) e são validados como as
+questões. O professor cuida das **falácias** na aba **Falácias** (nome, definição, categoria,
+explicação, Ativa Sim/Não). A planilha pública ganha as abas Falácias e Argumentos. Os 48
+argumentos de exemplo entram por `adicionarArgumentosDeExemplo`, sem repetir. Instalação
+existente: colar o script e executar **`adicionarLabirinto`** uma vez.
+
+**Celulares (registro e desativação):** a planilha separada **"Filósofos em Jogo — Celulares"**
+(só do professor) responde a duas coisas: **quantos celulares usam o app** e **como desligar um
+deles**.
+- **Registro:** cada celular se registra sozinho pelo formulário "Registro de celulares
+  (preenchido pelo app)", quando o app se atualiza com internet, no máximo a cada 6 horas. Vão o
+  código do aparelho (o ANDROID_ID, que fica igual se o app for reinstalado), o modelo, o Android,
+  a versão do app, a turma, a dupla e o estado. Nada pessoal.
+- **Aba Celulares:** uma linha por aparelho, com primeiro registro, último contato e número de
+  registros. No topo, o resumo: registrados, ativos, desativados e quantos usaram o app nos últimos
+  30 dias.
+- **Ativo = Não:** o código vai para a Config pública (linhas `bloqueado`). Na próxima atualização,
+  o app daquele celular **apaga questões, Config e baralhos** e mostra "Este celular foi desativado
+  pelo professor". Os **pontos e as conquistas ficam**.
+- **Ativo = Sim de novo:** o app baixa tudo e a dupla continua de onde parou.
+- **Celular novo:** o script escolhe pelo `CONFIG.celularesNovos`:
+  - `'liberado'` (padrão): entra como **Sim** e funciona na hora;
+  - `'pendente'`: entra como **Pendente** e só funciona depois do seu **Sim**. A Config publica a
+    lista dos liberados, e qualquer celular fora dela, inclusive um formatado ou um que nunca se
+    registrou, mostra "Este celular está esperando a liberação do professor", mas se registra
+    para aparecer na planilha.
+  - Para trocar: mudar o `CONFIG` e executar `atualizarConfiguracao`.
+  - "Pendente" na planilha faz o celular esperar em qualquer modo.
+- A coluna "Observação do professor" é preservada.
+- **Instalação existente:** colar o script e executar **`adicionarCelulares`** uma vez.
+
 **Questões de exemplo:** a função `adicionarQuestoesDeTeste` envia **6 questões completas por
 trilha** (Kant, Rousseau, Marx e Byung-Chul Han; 24 ao todo, com comentários, pista e missão,
 cobrindo os 5 conceitos de cada trilha) pelo formulário e já as valida (marcadas "Questão de
@@ -133,6 +167,58 @@ valida as que ficaram para trás.
   **A qualquer momento a dupla volta às trilhas** ("‹ Voltar às trilhas (nível 1)" ou o botão
   voltar do celular). O professor pode liberar a Ágora para todas as duplas: `CONFIG.agoraLivre =
   true` e executar `atualizarConfiguracao` (linha `agora_livre` da Config).
+- **Nível 3: o Labirinto dos Sofistas** (nome escolhido pelo professor). É um duelo de
+  **falácias**, com a mesma estrutura da Ágora: num celular só ou em rede (2 ou 4 celulares, com
+  consenso).
+  - **Liberação:** depois de **concluir 3 duelos na Ágora**, vencendo ou não
+    (`CONFIG.duelosNivel3`). Cada celular conta os duelos da dupla dele (`Dupla.duelosAgora`).
+    O professor pode liberar para todos: `CONFIG.labirintoLivre = true`.
+  - **Regras:** cada dupla recebe 3 cartas de falácia e escolhe, escondida, qual vai usar. A outra
+    dupla recebe um **argumento** que comete essa falácia e precisa **desmascará-la** entre 4
+    nomes: desmascarar vale **2**, e enganar a outra dupla (ela errar) vale **+1**. As cartas
+    **só aparecem no resultado**, porque são a resposta.
+  - **Cartas:** 24 falácias, das cartas em `jogo-das-falacias/`, do projeto "Your Logical Fallacy
+    Is" (CC BY-NC; o crédito está em ⋮ › Sobre). Definições, explicações e **48 argumentos** foram
+    reescritos para a escola. Cada carta tem um **ícone próprio** (`falacia_<id>.xml`) num disco
+    da cor da categoria: coral para ataque à pessoa, laranja para apelo indevido, azul para causa e
+    acaso, lilás para truque de debate.
+  - **Na tela inicial e em Conquistas:** a insígnia do **Labirinto** (labirinto circular de ouro em
+    disco verde-esmeralda) e o cartão "Nível 3", com cadeado e "X de 3 duelos".
+- **Nível 4: a Escola de Atenas** (nome provisório; é o quadro de Rafael que reúne os filósofos). É um
+  **RPG por turnos** em que cada filósofo luta com os poderes da própria teoria. Ideia do professor;
+  criação do Alexandre.
+  - **Liberação:** depois de **concluir 3 duelos no Labirinto** (`CONFIG.duelosNivel4`; cada celular
+    conta em `Dupla.duelosLabirinto`). O professor pode liberar para todos: `CONFIG.nivel4Livre = true`.
+  - **Personagens (a partir da 1.6.0):** só **filósofos antigos**, 9, em ordem cronológica (é a
+    ordem da campanha): Tales, Pitágoras, Heráclito, Parmênides, Empédocles, Demócrito, Sócrates,
+    Platão e Aristóteles (`ferramentas/rpg/personagens.py` → `assets/rpg/personagens.csv`). Cada um
+    tem escola, ataque especial, habilidade, vantagem histórica e 6 afirmações (as perguntas). Na
+    1.5.x, o elenco era Sócrates, Platão, Aristóteles, Descartes, Hume e Nietzsche.
+  - **Jogadas:**
+    - **golpe simples:** depois dele, espera **3 turnos** (`CONFIG.esperaGolpe`; 0 = sem espera),
+      para a dupla usar o especial, ou seja, responder perguntas;
+    - **ataque especial:** antes dele, a dupla responde "qual destas afirmações é de…". Se houver
+      questões de uma trilha com o nome do filósofo (por exemplo, uma trilha "Platão"), metade das
+      vezes vem uma delas. Acertou, o golpe sai inteiro, com o efeito; errou, sai fraco;
+    - **habilidade:** sem pergunta, depois espera 3 turnos.
+  - **Escolas:** **Physis**, os que buscam o princípio na natureza (Tales, Heráclito, Empédocles,
+    Demócrito); **Logos**, os que confiam na razão acima dos sentidos (Pitágoras, Parmênides, Platão);
+    **Ágora**, a filosofia das coisas humanas (Sócrates, Aristóteles).
+  - **Vantagens** (×1,5):
+    - de escola: Logos > Physis > Ágora > Logos;
+    - históricas: Pitágoras × Tales, Heráclito × Pitágoras (que ele criticou), Parmênides ×
+      Heráclito, Empédocles × Tales, Demócrito × Parmênides, Platão × Heráclito e Aristóteles ×
+      Platão.
+  - **Efeitos:** cego, confuso, escudo, defesa, força e resistência (fica com 1 ponto uma vez: a
+    habilidade de Parmênides). O ataque de Demócrito atravessa escudo e defesa. As
+    regras estão em `Batalha.java`.
+  - **Modos:**
+    - **Campanha:** a dupla contra o computador, um adversário por vez, em ordem cronológica
+      (progresso em `Dupla.rpgCampanha`).
+    - **Duelo entre duplas:** num celular só (`BatalhaActivity`) ou em rede, com 2 ou 4 celulares e
+      consenso (`PartidaRpg` + `RpgRedeActivity`, a mesma rede da Ágora). Em rede, cada dupla escolhe
+      o filósofo no próprio celular e só a dupla da vez vê a pergunta.
+  - **Insígnia de ouro** da Escola de Atenas: arco clássico com duas penas cruzadas, disco bordô.
 - **Banco de questões** saiu da tela inicial: agora fica em **⋮ › Banco de questões**. Na tela
   inicial ficou só o botão Jogar.
 - **Mapa de acertos e erros** no fim: acertos, erros, pontos, domínio por conceito (acertos de
@@ -157,6 +243,16 @@ valida as que ficaram para trás.
 | ↳ `Baralho`, `Duelo`, `CartaView`, `DueloActivity` | o duelo de ideias (vindo do projeto Ágora) |
 | ↳ `Partida`, `Rede`, `RedeActivity`, `PartidaActivity` | duelo em rede local, com 2 ou 4 celulares e consenso |
 | `app/src/main/assets/baralho/` | baralho Teoria do conhecimento (`cartas`, `confrontos`, `sinteses`.csv) |
+| ↳ `Personagem`, `Batalha` | RPG (nível 4): os filósofos e o motor da batalha por turnos (sem Android, testável) |
+| ↳ `RpgActivity`, `BatalhaActivity`, `PersonagemView` | Escola de Atenas: entrada (campanha e duelo), batalha num celular só, cartão do filósofo |
+| ↳ `PartidaRpg`, `RpgRedeActivity` | o RPG em rede (2 ou 4 celulares, consenso) |
+| `ferramentas/rpg/personagens.py` | os filósofos do RPG; regrava `assets/rpg/personagens.csv` |
+| `ferramentas/labirinto/falacias.py` | as 24 falácias e os 48 argumentos; regrava `assets/falacias/` e o `FALACIAS_EXEMPLO` do script |
+| `limites.txt` | estimativa de quantos usuários o sistema suporta (limites do Google) e o que fazer se precisar de mais |
+| `guia-do-professor.pdf` | guia para leigos (11 páginas): cada planilha, o script, tarefas do dia a dia, instalar numa conta nova, versões novas, lista das funções, problemas comuns, glossário; fonte `ferramentas/guia/guia-do-professor.html`, gerar com `ferramentas/guia/gerar.sh` |
+| `labirinto-dos-sofistas-falacias.odt` / `.pdf` | documento para o professor: as 24 falácias (ícone, categoria, definição, explicação) e os 48 argumentos com as respostas; gerado por `ferramentas/labirinto/documento.py` |
+| `ferramentas/labirinto/icones.py` | desenha os 24 ícones das falácias (`res/drawable/falacia_*.xml`) |
+| `jogo-das-falacias/` | as 24 cartas originais (PNG), fonte do nível 3 |
 | `ferramentas/agora/baralho.py` | o baralho de exemplo; regrava os CSV do app e o `BARALHO_EXEMPLO` do script |
 | `app/src/main/assets/exemplo/` | 8 questões de demonstração (modo exemplo, sem planilha) |
 | `planilha/FilosofosEmJogo.gs` | Apps Script que monta formulários e planilhas e sincroniza |
@@ -170,7 +266,7 @@ valida as que ficaram para trás.
 
 ```sh
 node ferramentas/simular-planilha.js          # depois de mexer no .gs
-./gradlew --offline testDebugUnitTest         # 33 testes (CSV, Config, Banco, Sessão, insígnias, planilha simulada, duelo, partida em rede)
+./gradlew --offline testDebugUnitTest         # 56 testes (CSV, Config, Banco, Sessão, insígnias, planilha simulada, duelo, partida em rede)
 ./gradlew --offline assembleRelease           # app/build/outputs/apk/release/app-release.apk
 cp app/build/outputs/apk/release/app-release.apk dist/filosofos-em-jogo-<versão>.apk
 ```
@@ -186,6 +282,52 @@ Perder a chave em `keystore/` impede atualizar o app já instalado nos celulares
   uma API oficial.
 - A planilha pública (com os gabaritos das questões validadas) pode ser lida por quem tiver o link.
 - Até o app ser ligado à planilha, ele roda no **modo exemplo** e não envia resultados.
+
+## Ideia em discussão: percurso por períodos da história da filosofia (só ideia, nada feito)
+
+Também em **`ideias.txt`**, na pasta do projeto: o arquivo separado das ideias guardadas.
+
+Proposta do professor (24/10/2026): organizar as trilhas em **períodos**, em sequência, com um
+**jogo de passagem** entre um período e o seguinte, do tipo da Ágora (nível 2) e do Labirinto
+(nível 3). A **coruja de Minerva** só viria com a pontuação em **todas** as trilhas de todos os
+períodos.
+
+**Períodos:**
+1. Pré-socráticos
+2. Filosofia antiga
+3. **Filosofia medieval**: o professor acrescentou e colocou ali as **falácias** (o Labirinto dos
+   Sofistas). Combina com a lógica escolástica e a *disputatio* medievais, que estudavam as falácias
+   (por exemplo, o tratado *De fallaciis*).
+4. Filosofia moderna
+5. Contemporânea 1
+6. Contemporânea 2
+
+**Encaixe com o que já existe**:
+- Kant e Rousseau na moderna, Marx na contemporânea 1, Byung-Chul Han na contemporânea 2.
+- O baralho atual da Ágora, "Teoria do conhecimento", serve de passagem da moderna.
+- A Ágora com um baralho antigo (Sócrates, Platão, Aristóteles, helenísticos) pode ser a passagem
+  da antiga.
+- Na medieval, além das falácias, cabe um duelo de fé e razão: Agostinho, Tomás, Anselmo × Gaunilo,
+  Ockham.
+
+**Cuidados levantados:**
+- O volume de conteúdo é grande; talvez o percurso dure mais de um ano letivo, ou seja liberado
+  aos poucos.
+- O currículo do professor nem sempre é cronológico: liberar cada período pelos pontos **ou pelo
+  professor**, numa coluna na planilha.
+- **Uma insígnia por período concluído**, para a coruja não ficar distante demais. Ideias: Arché
+  (pré-socráticos), Academia (antiga), navalha de Ockham ou manuscrito (medieval).
+  **Decisão do professor (24/10):** sim. Ao passar por cada período, o estudante recebe uma insígnia
+  **bem bonita, de ouro** (no nível da coruja, da Ágora e do Labirinto, não de bronze ou prata).
+- Mestre em todas as trilhas fica difícil com poucas questões: rever a exigência da coruja ou os
+  limites das patentes.
+- Parte técnica:
+  - coluna **Período** na aba Trilhas e uma aba de períodos (ordem, nome, jogo de passagem,
+    liberação);
+  - um baralho por passagem (planilha e alunos);
+  - tela inicial como **mapa por períodos**. Hoje os níveis 2 e 3 são fixos: seria uma
+    reorganização média.
+- Sugestão: começar com 2 períodos completos, testar com uma turma e ir acrescentando.
 
 ## Ideia em discussão: insígnias (seções 1 e a coruja já feitas; 2, 3 e 4 não)
 
@@ -334,30 +476,173 @@ pasta de lá fica como registro, e o app Ágora separado pode ser desinstalado d
 - **22/10/2026** — App **1.2.2**: no ⋮ › Sobre, nome corrigido para **Jesus Pearce**, com o e-mail
   jesuspearce55@gmail.com, e e-mail do Alexandre trocado para **ab4kzcmju@mozmail.com** (os dois tocáveis).
 
+- **22/10/2026** — **Versão 1.2.2 salva** antes do nível 3 (pedido do professor: "caso queira ficar com
+  essa versão"): primeiro commit do git com a marca **`v1.2.2`** (`git checkout v1.2.2`), o APK em
+  `dist/filosofos-em-jogo-1.2.2.apk` e a cópia
+  `~/Android/AndroidStudioProjects/Filosofos-em-Jogo-backups/filosofos-em-jogo-1.2.2.tar.gz`
+  (com a chave de assinatura).
+- **22/10/2026** — App **1.3.0: nível 3, Labirinto dos Sofistas**.
+  - Baralho de falácias: `Baralho.lerFalacias`, pergunta "desmascarar" e pontos de engano no `Duelo`.
+  - Liberação pela contagem de duelos da Ágora.
+  - Mesa escondida até o resultado, nos dois modos (num celular só e em rede).
+  - `AgoraActivity` serve aos dois níveis (`EXTRA_NIVEL`).
+  - Planilha: `montarLabirinto`, `adicionarLabirinto`, `adicionarArgumentosDeExemplo`,
+    `aplicarFalacias` e `atualizarLabirintoPublica`.
+  - Os ids das falácias são o nome sem acentos, para casar com a planilha.
+  - Simulador cobre o Labirinto inteiro. 39 testes passando. **Telas não conferidas no celular.**
+
+- **22/10/2026** — Documento **`labirinto-dos-sofistas-falacias.odt`** (e `.pdf`, 10 páginas), pedido do
+  professor: as 24 falácias por categoria, com ícone, definição, explicação e os 2 argumentos de cada uma
+  com a resposta. Gerador: `ferramentas/labirinto/documento.py` (rodar de novo se mudar `falacias.py`).
+
+- **22/10/2026** — App **1.4.0: celulares**, a pedido do professor: "só quero saber quantos celulares
+  estão com o app e poder desativar". Desativar apaga o conteúdo e guarda os pontos (escolha do
+  professor).
+  - Script: `montarCelulares`, `adicionarCelulares`, `atualizarCelulares`, `aoEditarCelulares`,
+    `refazerCelulares` e `celularesDesativados`.
+  - App: `Dados.idCelular`, `registrar` e `apagarConteudo`, mais a tela de desativado no início.
+  - Simulador cobre registro, contagem, desativar, reativar e `adicionarCelulares`. 40 testes
+    passando. Instalado no SM-G780G (autorizado pelo user).
+
+- **22/10/2026** — App **1.4.1**: opção do professor `CONFIG.celularesNovos = 'liberado' | 'pendente'` (pedido:
+  "optar no script por liberado por padrão e pendente por padrão"). Config ganha `celulares_novos`,
+  `liberado` e `pendente`; o app mostra a tela de espera quando está pendente. Simulador e teste cobrem os
+  dois modos. 40 testes passando.
+
+- **22/10/2026** — App **1.4.2**: ⋮ › Sobre mostra a **licença do app: Creative Commons
+  Atribuição-NãoComercial (CC BY-NC)**, ou seja, pode copiar, adaptar e compartilhar, com crédito aos autores e
+  sem fins comerciais. Pedido do professor. Instalado no SM-G780G.
+
+- **22/10/2026** — **`guia-do-professor.pdf`**, pedido do professor: "documentar… para que serve cada
+  planilha, como usá-las, para que serve o script e como usá-lo, como instalar em um novo Google Drive…
+  linguagem para leigos". São 11 páginas. Fonte em HTML (`ferramentas/guia/`), gerada pelo Chrome sem
+  janela. **Atualizar o guia quando mudar o script ou o app.**
+
+- **24/10/2026** — App **1.4.3** (pedidos do professor):
+  - **Sobre:** cada um com o seu papel. Alexandre: criação do jogo (mecânicas, trilhas, questões,
+    conquistas, Ágora e Labirinto) e revisão das questões. Jesus: ideia do aplicativo e revisão das
+    questões; produto educacional do mestrado dele.
+  - **Versão mínima:** `CONFIG.versaoMinima` (vazia = qualquer versão).
+    - Da 1.4.3 em diante, o app lê `versao_minima` na Config, apaga as questões e mostra "Esta versão
+      do app está desatualizada", com a versão pedida. Os pontos ficam.
+    - As versões 1.4.0 a 1.4.2 não conhecem o aviso. O script põe esses celulares na lista
+      `bloqueado`, pela versão registrada na planilha Celulares (`celularesDesatualizados`), e eles
+      mostram "desativado pelo professor".
+    - Versões anteriores à 1.4.0 não têm controle.
+    - O resumo da planilha Celulares conta os celulares com versão antiga.
+  - Guia do professor: nova seção 5.9 e os papéis no rodapé.
+  - Simulador e teste (`compararVersoes`) cobrem a versão mínima. O celular não estava conectado:
+    **1.4.3 não instalada**.
+
+- **24/10/2026** — Script: **`atualizarInstalacao`**, pedido do professor: "Pq tenho que executar tudo isso de
+  novo?". Depois de colar uma versão nova, é a única função a executar.
+  - Cria o que falta: Turmas, Trilhas, Ranking, Ágora, Labirinto e Celulares.
+  - Recria os gatilhos que faltam (`gatilhosQueFaltam`) e valida de novo os exemplos em Rascunho
+    (`consertarExemplos`, sem enviar nada).
+  - Executa `atualizarConfiguracao` e reescreve o Leia-me da planilha.
+  - Para antes de 4,5 minutos e continua se executada de novo. Nada duplica.
+  - Simulador cobre o cenário. Guia do professor atualizado (seções 7 e 8).
+- **24/10/2026** — Sobre: o Jesus também **cria** questões ("Ideia do aplicativo, criação e revisão das
+  questões"). App continua **1.4.3** (ainda não instalado), recompilado.
+
+- **24/10/2026** — Combinado com o professor: **a cada mudança, dizer se o script mudou** e, se mudou, lembrar de
+  colar o `planilha/FilosofosEmJogo.gs` novo e executar `atualizarInstalacao`. O professor já executou
+  `atualizarInstalacao` com o script de 24/10.
+
+- **24/10/2026** — Licença: a 1.4.4 trocou o Sobre por "© … Todos os direitos reservados. Uso gratuito…"
+  (com a exceção das falácias), mas o professor desistiu ("deixe como está; apenas não vou distribuir o código").
+  App **1.4.5** volta ao texto **CC BY-NC** (Sobre e rodapé do guia) e foi instalado no SM-G780G. O APK
+  1.4.4 foi apagado de `dist/`. Entregar só o APK, sem o código-fonte, é compatível com a CC BY-NC.
+
+- **24/10/2026** — Guardada a ideia do **percurso por períodos** (pré-socráticos → antiga → medieval, com
+  as falácias → moderna → contemporânea 1 e 2), com jogos de passagem e a coruja no fim. Seção "Ideia em
+  discussão: percurso por períodos". **Nada implementado**, a pedido do professor.
+
+- **24/10/2026** — App **1.5.0: nível 4, Escola de Atenas** (o RPG dos filósofos), a partir da ideia trazida pelo
+  professor: "Platão tem o poder do mundo das ideias…".
+  - Decisões do professor: novo nível no app; dupla × computador e dupla × dupla; liberado depois do
+    Labirinto.
+  - Ver as regras acima.
+  - Sobre: o Alexandre criou o RPG.
+  - Script: `CONFIG.duelosNivel4` e `nivel4Livre` (linhas `duelos_nivel4` e `nivel4_livre` da Config).
+  - Testes novos: `BatalhaTest` (vantagens, pergunta, escudo, especial errado, cogito, martelo e 30
+    batalhas entre computadores até o fim), `PartidaRpgTest` (escolha com consenso, só a dupla da vez
+    vê a pergunta, batalha até o fim, queda) e a liberação. 53 testes passando. **Telas não
+    conferidas no celular.**
+
+- **24/10/2026** — App **1.5.1**: no RPG num celular só, cada jogada (da dupla ou do computador) mostra um **cartão
+  com o resultado** e o botão "Continuar: vez de…". Antes, a jogada do computador vinha em 1 segundo e a tela
+  mudava rápido demais para ler (relato do professor). O computador só joga depois do Continuar.
+
+- **24/10/2026** — App **1.6.0**: a Escola de Atenas passou a ter **só filósofos antigos** (pedido do professor:
+  "apenas com filósofos antigos… e pré-socráticos").
+  - 9 personagens e as escolas Physis, Logos e Ágora.
+  - Vantagens históricas novas.
+  - Poderes novos: o eclipse de Tales, a harmonia de Pitágoras, o "tudo flui" de Heráclito, a
+    resistência de Parmênides, o Amor e o Ódio de Empédocles, os átomos que atravessam o escudo
+    (Demócrito).
+  - Perguntas novas: as afirmações de cada um.
+  - Testes reescritos: 54 passando. Inclui a 1.5.1 (cartão de resultado), que não chegou a ser
+    instalada; APK 1.5.1 apagado.
+
+- **24/10/2026** — Sobre e rodapé do guia: "revisão **de** questões" no lugar de "das questões", porque a
+  atividade não é exclusiva deles nem abrange todas as questões (pedido do professor). App continua 1.6.0
+  (não instalado), recompilado.
+
+- **24/10/2026** — App **1.6.1**, pedido do professor: "golpe simples a cada 3 turnos e o resto das sugestões".
+  - Golpe simples com espera de 3 turnos, configurável em `CONFIG.esperaGolpe` (linha `espera_golpe`).
+    O botão mostra "(espera N)", e o computador segue a mesma regra.
+  - **6 afirmações** por filósofo, sem repetição.
+  - Questões das trilhas com o nome do filósofo entram nas perguntas do especial.
+  - Também em rede. 56 testes passando.
+  - **Script mudou** (linha `espera_golpe`).
+
+- **24/10/2026** — App **1.6.2**: fim das telas que "piscavam" (relato do professor).
+  - **RPG:** sem a tela intermediária "está pensando…". O Continuar já mostra o cartão com a jogada do
+    computador.
+  - **Tela inicial:** a atualização automática (a cada 10 minutos, ao voltar ao app) só muda a linha de
+    status ("Atualizando…" e depois "atualizado em…"). A tela inteira só se redesenha se a atualização
+    trouxe algo novo (`Dados.assinatura`) ou se o celular foi desativado.
+  - Instalado no SM-G780G (autorizado pelo user).
+
 ## Onde parou / pendências
 
-- [ ] **Professor, na planilha** (colar o `planilha/FilosofosEmJogo.gs` novo, substituindo tudo, e salvar):
-      1. executar **`adicionarQuestoesDeTeste`**: valida as 10 de Rousseau e Marx que ficaram em Rascunho;
-      2. executar **`adicionarAgora`**: cria o formulário de confrontos, as abas Cartas, Confrontos e
-         Sínteses, e envia os 12 confrontos de exemplo;
-      3. reabrir a Gestão (menu com "Aplicar as cartas da Ágora agora") e, no app, ⋮ › Atualizar agora.
-- [ ] Conferir no celular o app **1.2.2** (instalado no SM-G780G em 22/10, autorizado pelo user) e mandar aos alunos.
+**Estado em 24/10/2026:**
+- **No celular do professor** (SM-G780G): app **1.6.2**, também em `dist/filosofos-em-jogo-1.6.2.apk`.
+- **Níveis do app:**
+  1. Trilhas: Kant, Rousseau, Marx e Byung-Chul Han.
+  2. Ágora.
+  3. Labirinto dos Sofistas.
+  4. Escola de Atenas: o RPG com 9 filósofos antigos.
+- **Planilha:** Gestão, pública, Ranking, Celulares e os formulários de questões, confrontos,
+  argumentos, resultados e registro.
+- **Licença:** CC BY-NC; o código-fonte não é distribuído.
+- **Versão salva:** `v1.2.2` no git, mais uma cópia em `../Filosofos-em-Jogo-backups/`.
+- **Ideias guardadas:** `ideias.txt`.
 
-- [ ] Conferir no celular o app **1.1.0** (instalado no SM-G780G em 22/10, autorizado pelo user; telas ainda não
-      vistas, celular estava bloqueado): ⋮ (Conquistas, Banco de questões), cartão da Ágora com cadeado, e a
-      Ágora liberada (para testar: `agoraLivre`). Depois mandar o APK aos alunos.
-- [ ] Professor: colar o `planilha/FilosofosEmJogo.gs` novo e executar **`adicionarQuestoesDeTeste`**
-      (manda só as 18 novas de Rousseau, Marx e Han); revisar essas questões.
-- [ ] Testar o duelo em rede da Ágora com dois celulares (Moto desbloqueado e com a tela ligada).
-- [ ] (Ágora) Baralho numa planilha do Google que o app baixa: pedido em 21/10, "depois fazemos" (plano no
-      Leia-me de `../Agora-Duelo-de-Ideias`; aqui a planilha pública ganharia as abas Cartas, Confrontos e Sínteses).
-
-- [ ] Conferir se a Gestão já tem a aba **Trilhas**; se não, executar `adicionarAbaTrilhas` uma vez.
-- [ ] Professor: apagar na aba **Resultados** a linha de teste "TESTE (pode apagar)"
-      (enviada em 21/10 para conferir o envio; o script já a ignora nos resumos).
-- [ ] Professor: fazer o ciclo completo uma vez: enviar uma questão pelo formulário → mudar Status
-      para "Validada" → no app, ⋮ › Atualizar agora → jogar → ver a linha em Resultados e os resumos.
-- [ ] Conquistas: patentes, coruja e Ágora feitas (por dupla). Decidir se entram as conquistas
-      pelo jeito de jogar e as de autoria (seções 3 e 4 da ideia abaixo).
-- [ ] Professor: revisar conceitos (aba Trilhas) e pontos em `CONFIG` (os atuais são uma proposta);
-      se mudar `CONFIG`, executar `atualizarConfiguracao`.
+**Para fazer:**
+- [ ] **Script (mudou em 24/10 com o RPG e `espera_golpe`):** colar o `planilha/FilosofosEmJogo.gs`
+      novo, substituindo tudo, e executar **`atualizarInstalacao`**. É a única função necessária.
+- [ ] **Conferir no celular as telas da 1.6.2:** Ágora, Labirinto e Escola de Atenas. Para abrir sem
+      jogar: `agoraLivre`, `labirintoLivre` e `nivel4Livre` = `true`, depois `atualizarConfiguracao`
+      e, no app, ⋮ › Atualizar agora. Depois voltar para `false`.
+- [ ] **Revisar o conteúdo novo:**
+  - as questões de exemplo de Rousseau, Marx e Han (`QUESTOES_TESTE` no script);
+  - o baralho da Ágora (`ferramentas/agora/baralho.py`, ou as abas Cartas e Sínteses);
+  - as 24 falácias e os 48 argumentos (`ferramentas/labirinto/falacias.py`; documento
+    `labirinto-dos-sofistas-falacias.pdf`);
+  - os 9 personagens do RPG (`ferramentas/rpg/personagens.py`).
+- [ ] **Decidir o nome definitivo** do nível 4 (hoje "Escola de Atenas").
+- [ ] **Testar os duelos em rede com dois celulares:** Ágora, Labirinto e RPG, com o Moto
+      desbloqueado e a tela ligada.
+- [ ] **Planilha:** apagar na aba Resultados a linha de teste "TESTE (pode apagar)".
+- [ ] **Fazer o ciclo completo uma vez:** questão pelo formulário → Validada → ⋮ › Atualizar agora →
+      jogar → linha em Resultados, nos resumos e no ranking.
+- [ ] **Mandar o APK 1.6.2 aos alunos.** Se quiser obrigar a versão nova: `versaoMinima: '1.6.2'` e
+      `atualizarConfiguracao`.
+- [ ] **Revisar pontos e patentes no `CONFIG`:** com poucas questões por trilha, chegar a Mestre exige
+      muitas repetições.
+- [ ] **Em aberto:**
+  - o percurso por períodos, com uma insígnia de ouro por período (`ideias.txt`);
+  - conquistas pelo jeito de jogar e de autoria (seção "Ideia em discussão: insígnias");
+  - se o mestrado exigir uma licença específica, rever o texto do Sobre.

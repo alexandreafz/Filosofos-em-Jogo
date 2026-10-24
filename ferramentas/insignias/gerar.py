@@ -204,6 +204,83 @@ def agora():
     ]
 
 
+def arco(cx, cy, r, a0, a1):
+    """Arco de circunferência de a0 a a1 graus (sentido horário na tela), como caminho para traço."""
+    x0, y0 = cx + r * math.cos(math.radians(a0)), cy + r * math.sin(math.radians(a0))
+    x1, y1 = cx + r * math.cos(math.radians(a1)), cy + r * math.sin(math.radians(a1))
+    grande = 1 if (a1 - a0) % 360 > 180 else 0
+    return f'M{x0:.2f} {y0:.2f} A{r} {r} 0 {grande} 1 {x1:.2f} {y1:.2f}'
+
+
+def labirinto():
+    """
+    O Labirinto dos Sofistas, o terceiro nível: labirinto circular de ouro (anéis com passagens que
+    não se alinham) num disco verde-esmeralda profundo, aro de ouro em relevo e brilhos.
+    """
+    ouro = '#F7C948'
+    aneis = []
+    for r, porta in ((16.4, -90), (12.6, 90), (8.8, -30), (5.0, 150)):
+        aneis.append(arco(24, 24, r, porta + 16, porta + 360 - 16))
+    # paredes que ligam os anéis, como num labirinto
+    paredes = 'M24 7.6 V11.4 M24 36.6 V40.4 M31.6 19.6 L34.9 17.7 M14.2 29.4 L17.4 27.6 M19.7 30.3 L17.8 33.6'
+    return [
+        {'d': circulo(24, 24, 23.6), 'fill': linear(6, 4, 42, 44, [(0, '#FFF1A8'), (0.35, '#E3A21A'),
+                                                                     (0.65, '#B87408'), (1, '#FFDB63')])},
+        {'d': circulo(24, 24, 21.0), 'fill': radial(19, 15, 28, [(0, '#3FC1A8'), (0.5, '#127A6A'), (1, '#063A33')])},
+        {'d': circulo(24, 24, 21.0), 'stroke': 0.7, 'cor': '#FFE08A'},
+        {'d': ' '.join(aneis), 'stroke': 1.8, 'cor': ouro},
+        {'d': paredes, 'stroke': 1.8, 'cor': ouro},
+        {'d': circulo(24, 24, 2.2), 'cor': '#FFFFFF'},
+        {'d': estrela(38.2, 10.4, 2.2) + ' ' + estrela(9.4, 38.4, 1.6), 'cor': '#FFFFFF'},
+    ]
+
+
+def pena(cx, cy, ang, comp=34, larg=4.6):
+    """
+    Pena de escrever com a ponta (o bico) em (cx, cy), apontando para baixo e inclinada ang graus:
+    a pluma ocupa a parte de cima e a haste desce até o bico. Devolve contorno da pluma e haste.
+    """
+    pts = []
+    topo, base = -comp, -comp * 0.3          # a pluma vai do topo até 30% do comprimento acima do bico
+    n = 28
+    for i in range(n + 1):
+        t = i / n
+        y = topo + (base - topo) * t
+        pts.append((larg * math.sin(math.pi * t) ** 0.8 * (1 - 0.25 * t), y))
+    for i in range(n, -1, -1):
+        t = i / n
+        y = topo + (base - topo) * t
+        pts.append((-larg * 0.55 * math.sin(math.pi * t) ** 0.8, y))
+    a = math.radians(ang)
+    rot = lambda x, y: (cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a))
+    contorno = 'M' + ' L'.join(f'{px:.2f} {py:.2f}' for px, py in (rot(x, y) for x, y in pts)) + ' Z'
+    h1, h2 = rot(0, topo + 1.5), rot(0, 0)
+    haste = f'M{h1[0]:.2f} {h1[1]:.2f} L{h2[0]:.2f} {h2[1]:.2f}'
+    return contorno, haste
+
+
+def escola_de_atenas():
+    """
+    A Escola de Atenas, o quarto nível (o RPG): arco clássico de ouro, como o do quadro de Rafael, e
+    duas penas cruzadas (a batalha de ideias) num disco bordô, com aro de ouro em relevo e brilhos.
+    """
+    ouro = '#F7C948'
+    p1, h1 = pena(16.6, 39.5, 30)
+    p2, h2 = pena(31.4, 39.5, -30)
+    arco = 'M11.5 34 V20 A12.5 12.5 0 0 1 36.5 20 V34'
+    return [
+        {'d': circulo(24, 24, 23.6), 'fill': linear(6, 4, 42, 44, [(0, '#FFF1A8'), (0.35, '#E3A21A'),
+                                                                     (0.65, '#B87408'), (1, '#FFDB63')])},
+        {'d': circulo(24, 24, 21.0), 'fill': radial(19, 15, 28, [(0, '#C2384B'), (0.5, '#7A1424'), (1, '#3A0710')])},
+        {'d': circulo(24, 24, 21.0), 'stroke': 0.7, 'cor': '#FFE08A'},
+        {'d': arco, 'stroke': 2.4, 'cor': ouro},
+        {'d': 'M9 34.4 H39 V36.6 H9 Z', 'cor': ouro},
+        {'d': p1 + ' ' + p2, 'fill': linear(16, 12, 32, 40, [(0, '#FFFFFF'), (1, '#E6D9C2')])},
+        {'d': h1 + ' ' + h2, 'stroke': 0.9, 'cor': '#B87408'},
+        {'d': estrela(36.4, 11.2, 2.3) + ' ' + estrela(11.4, 12.4, 1.5) + ' ' + estrela(24, 41, 1.4), 'cor': '#FFFFFF'},
+    ]
+
+
 def cadeado():
     """Selo de "a conquistar": cadeado branco num círculo azul-noite com aro claro."""
     return [
@@ -223,6 +300,8 @@ INSIGNIAS = {
     'mestre': metal('#FFFFFF', '#CDD5E2', '#8A95A9', '#FFFFFF', '#141A33', 'mestre'),
     'coruja': coruja_de_ouro(),
     'agora': agora(),
+    'labirinto': labirinto(),
+    'escola': escola_de_atenas(),
 }
 
 # ------------------------------------------------------------------ saída: VectorDrawable

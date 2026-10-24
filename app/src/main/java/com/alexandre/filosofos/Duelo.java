@@ -13,7 +13,7 @@ import java.util.Random;
  */
 public final class Duelo {
 
-    public static final int PONTOS_ACERTO = 2, PONTOS_VANTAGEM = 1;
+    public static final int PONTOS_ACERTO = 2, PONTOS_VANTAGEM = 1, PONTOS_ENGANO = 1;
 
     public final Baralho baralho;
     public final String[] nomes;
@@ -75,7 +75,19 @@ public final class Duelo {
         return perguntas[dupla] != null && respostas[dupla] == perguntas[dupla].certa;
     }
 
+    /**
+     * Pontos da dupla na rodada. Ágora: acertar a objeção (+ vantagem). Labirinto: desmascarar a
+     * falácia da outra dupla vale {@link #PONTOS_ACERTO}, e enganar a outra dupla (ela errar a sua)
+     * vale {@link #PONTOS_ENGANO}.
+     */
     public int pontos(int dupla) {
+        int p = pontosDoAcerto(dupla);
+        if (baralho.falacias && respostas[1 - dupla] >= 0 && !acertou(1 - dupla)) p += PONTOS_ENGANO;
+        return p;
+    }
+
+    /** Só o que vem da resposta da própria dupla (sem o engano): o que já dá para mostrar ao responder. */
+    public int pontosDoAcerto(int dupla) {
         if (!acertou(dupla)) return 0;
         return PONTOS_ACERTO + (vantagem(dupla) ? PONTOS_VANTAGEM : 0);
     }

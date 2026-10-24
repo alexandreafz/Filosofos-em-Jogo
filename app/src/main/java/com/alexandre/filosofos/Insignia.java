@@ -7,18 +7,21 @@ import android.widget.ImageView;
 
 /**
  * As conquistas: uma insígnia para cada patente (ponto de interrogação, lanterna de Diógenes, tocha,
- * coroa de louros), a coruja de Minerva para a dupla que for Mestre em todas as trilhas do jogo e a
- * Ágora, o segundo nível, que a coruja libera.
+ * coroa de louros), a coruja de Minerva para a dupla que for Mestre em todas as trilhas do jogo, a
+ * Ágora (nível 2), que a coruja libera, o Labirinto dos Sofistas (nível 3), que a Ágora libera, e a
+ * Escola de Atenas (nível 4, o RPG), que o Labirinto libera.
  * Os desenhos (e as cores: bronze, prata e o ouro da coruja) saem de ferramentas/insignias/gerar.py.
  */
 final class Insignia {
     private Insignia() {
     }
 
-    static final int CURIOSO = 0, APRENDIZ = 1, AVANCADO = 2, MESTRE = 3, CORUJA = 4, AGORA = 5;
+    static final int CURIOSO = 0, APRENDIZ = 1, AVANCADO = 2, MESTRE = 3, CORUJA = 4, AGORA = 5, LABIRINTO = 6,
+            ESCOLA = 7;
 
     static final String[] NOMES = {
-            "Ponto de interrogação", "Lanterna de Diógenes", "Tocha", "Coroa de louros", "Coruja de Minerva", "Ágora"};
+            "Ponto de interrogação", "Lanterna de Diógenes", "Tocha", "Coroa de louros", "Coruja de Minerva", "Ágora",
+            "Labirinto dos Sofistas", "Escola de Atenas"};
 
     static final String[] SENTIDOS = {
             "O espanto: para Platão e Aristóteles, a filosofia começa quando a gente se admira e pergunta.",
@@ -29,12 +32,16 @@ final class Insignia {
             "Símbolo da sabedoria. Hegel: \"a coruja de Minerva só alça voo ao entardecer\", "
                     + "isto é, depois do percurso inteiro.",
             "A praça de Atenas onde se discutia filosofia em público. Abre o segundo nível do jogo: "
-                    + "o duelo de ideias entre duplas."};
+                    + "o duelo de ideias entre duplas.",
+            "Os sofistas eram mestres em vencer discussões com truques. Abre o terceiro nível: reconhecer "
+                    + "as falácias, um truque de cada vez, até achar a saída do labirinto.",
+            "No quadro de Rafael, todos os filósofos se encontram sob o mesmo arco. Abre o quarto nível: "
+                    + "batalhas por turnos em que cada filósofo luta com os poderes da própria teoria."};
 
     /** bronze (Curioso, Aprendiz), prata (Avançado, Mestre) e a coruja de ouro */
     private static final int[] COMPLETA = {R.drawable.insignia_curioso_cor, R.drawable.insignia_aprendiz_cor,
             R.drawable.insignia_avancado_cor, R.drawable.insignia_mestre_cor, R.drawable.insignia_coruja_cor,
-            R.drawable.insignia_agora_cor};
+            R.drawable.insignia_agora_cor, R.drawable.insignia_labirinto_cor, R.drawable.insignia_escola_cor};
 
     /** Insígnia de uma patente (-1 se ainda não pontuou). A última patente é sempre a dos louros. */
     static int daPatente(Config cfg, Config.Patente p) {
@@ -60,6 +67,16 @@ final class Insignia {
     /** A Ágora (nível 2): liberada com a coruja, ou para todos se o professor liberar na Config. */
     static boolean agora(Config cfg, Dupla d) {
         return cfg.agoraLivre || coruja(cfg, d);
+    }
+
+    /** O Labirinto dos Sofistas (nível 3): depois de concluir duelos na Ágora, ou liberado pelo professor. */
+    static boolean labirinto(Config cfg, Dupla d) {
+        return cfg.labirintoLivre || (agora(cfg, d) && d.duelosAgora >= cfg.duelosNivel3);
+    }
+
+    /** A Escola de Atenas (nível 4, o RPG): depois de concluir duelos no Labirinto, ou liberada pelo professor. */
+    static boolean escola(Config cfg, Dupla d) {
+        return cfg.nivel4Livre || (labirinto(cfg, d) && d.duelosLabirinto >= cfg.duelosNivel4);
     }
 
     /**

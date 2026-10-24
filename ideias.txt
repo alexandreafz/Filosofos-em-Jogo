@@ -1,0 +1,88 @@
+FILÓSOFOS EM JOGO — IDEIAS GUARDADAS (ainda não implementadas)
+================================================================
+
+Registradas em 24/10/2026, a pedido do professor ("não faça, só guarde"). A mesma ideia está no
+Leia-me.md, seção "Ideia em discussão: percurso por períodos".
+
+
+1. PERCURSO POR PERÍODOS DA HISTÓRIA DA FILOSOFIA
+-------------------------------------------------
+
+As trilhas organizadas em períodos, em sequência. Entre um período e o seguinte há um JOGO DE
+PASSAGEM, do tipo da Ágora (nível 2, duelo de ideias) e do Labirinto dos Sofistas (nível 3,
+falácias).
+
+Períodos:
+  1. Pré-socráticos
+  2. Filosofia antiga
+  3. Filosofia medieval: aqui ficam as FALÁCIAS (o Labirinto dos Sofistas). Combina com a lógica
+     escolástica e as disputas medievais (disputatio), que estudavam as falácias (por exemplo, o
+     tratado De fallaciis).
+  4. Filosofia moderna
+  5. Contemporânea 1
+  6. Contemporânea 2
+
+A COROA DE TUDO: a coruja de Minerva só vem com a pontuação em TODAS as trilhas de TODOS os
+períodos.
+
+
+2. UMA INSÍGNIA DE OURO POR PERÍODO
+-----------------------------------
+
+Ao passar por cada período, o estudante recebe uma insígnia BEM BONITA, DE OURO, no nível de
+acabamento da coruja, da Ágora e do Labirinto (não bronze ou prata).
+
+Sugestões de símbolos:
+  - Pré-socráticos: Arché (o princípio de todas as coisas: água, fogo, ar, átomos…)
+  - Antiga: a Academia (de Platão)
+  - Medieval: a navalha de Ockham ou um manuscrito iluminado
+  - Moderna, Contemporânea 1 e 2: a definir
+
+
+3. COMO O QUE JÁ EXISTE SE ENCAIXA
+-------------------------------------------------------
+
+  - Kant e Rousseau na moderna; Marx na contemporânea 1; Byung-Chul Han na contemporânea 2.
+  - O baralho atual da Ágora, "Teoria do conhecimento" (Platão, Aristóteles, Descartes, Locke,
+    Hume, Kant), pode ser a passagem da moderna.
+  - Uma Ágora com baralho antigo (Sócrates, Platão, Aristóteles, helenísticos) pode ser a passagem
+    da antiga.
+  - Na medieval, além das falácias, cabe um duelo de fé e razão: Agostinho, Tomás de Aquino,
+    Anselmo contra Gaunilo, Ockham.
+
+
+4. CUIDADOS LEVANTADOS
+----------------------
+
+  - Muito conteúdo: 6 períodos, várias trilhas, questões e um baralho por passagem. O percurso
+    talvez dure mais de um ano letivo, ou seja liberado aos poucos.
+  - O currículo do professor nem sempre segue a ordem cronológica: liberar cada período pelos
+    pontos da dupla OU pelo professor (uma coluna na planilha).
+  - A coruja fica longe: as insígnias de ouro por período mantêm a motivação no caminho.
+  - Mestre em todas as trilhas é difícil com poucas questões: rever a exigência da coruja ou os
+    limites das patentes.
+  - Começar com 2 períodos completos, testar com uma turma e ir acrescentando.
+
+
+5. PARTE TÉCNICA (quando for implementar)
+-----------------------------------------
+
+  - Planilha: coluna "Período" na aba Trilhas e uma aba de períodos (ordem, nome, jogo de
+    passagem, liberação, insígnia).
+  - Um baralho por jogo de passagem (cartas e confrontos ou falácias), vindo da planilha e dos
+    alunos, como hoje.
+  - App: tela inicial como um mapa por períodos, com as trilhas de cada um e o jogo de passagem
+    entre eles. Hoje os níveis 2 e 3 são fixos: seria uma reorganização média, aproveitando o motor
+    de duelo que já existe.
+  - Insígnias de ouro: desenhar em ferramentas/insignias/gerar.py, como a coruja, a Ágora e o
+    Labirinto.
+
+
+6. O RPG E O PERCURSO POR PERÍODOS (24/10/2026)
+-----------------------------------------------
+
+O RPG Escola de Atenas foi feito como nível 4 (app 1.5.0). Na 1.6.0 ficou só com filósofos antigos (Tales,
+Pitágoras, Heráclito, Parmênides, Empédocles, Demócrito, Sócrates, Platão, Aristóteles), o que já combina com
+os períodos "pré-socráticos" e "antiga".
+Quando vier o percurso por períodos, a campanha do RPG pode acompanhar os períodos (novos filósofos
+como personagens: pré-socráticos, medievais, contemporâneos) e as batalhas podem ser jogos de passagem.

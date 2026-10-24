@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gerado por ferramentas/insignias/gerar.py; ícone da falácia; a cor vem de CartaView (tint) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:pathData="M7 11 H25 A2.5 2.5 0 0 1 27.5 13.5 V29 A2.5 2.5 0 0 1 25 31.5 H7 A2.5 2.5 0 0 1 4.5 29 V13.5 A2.5 2.5 0 0 1 7 11 Z M8.50 16.50 a2.00 2.00 0 1 0 4.00 0 a2.00 2.00 0 1 0 -4.00 0 Z M14.00 21.20 a2.00 2.00 0 1 0 4.00 0 a2.00 2.00 0 1 0 -4.00 0 Z M19.50 26.00 a2.00 2.00 0 1 0 4.00 0 a2.00 2.00 0 1 0 -4.00 0 Z" android:fillColor="#FFFFFFFF" android:fillType="evenOdd" />
+    <path android:pathData="M23 19 H41 A2.5 2.5 0 0 1 43.5 21.5 V37 A2.5 2.5 0 0 1 41 39.5 H23 A2.5 2.5 0 0 1 20.5 37 V21.5 A2.5 2.5 0 0 1 23 19 Z M24.50 24.40 a2.00 2.00 0 1 0 4.00 0 a2.00 2.00 0 1 0 -4.00 0 Z M35.50 24.40 a2.00 2.00 0 1 0 4.00 0 a2.00 2.00 0 1 0 -4.00 0 Z M24.50 34.20 a2.00 2.00 0 1 0 4.00 0 a2.00 2.00 0 1 0 -4.00 0 Z M35.50 34.20 a2.00 2.00 0 1 0 4.00 0 a2.00 2.00 0 1 0 -4.00 0 Z" android:fillColor="#FFFFFFFF" android:fillType="evenOdd" />
+</vector>

@@ -316,10 +316,14 @@ const google = {
   },
   ScriptApp: {
     getProjectTriggers: () => gatilhos.slice(),
-    deleteTrigger() {},
+    deleteTrigger: t => { const i = gatilhos.indexOf(t); if (i >= 0) gatilhos.splice(i, 1); },
     newTrigger: nome => {
-      const g = { nome };
-      const cadeia = new Proxy({}, { get: (_, k) => (k === 'create' ? () => { gatilhos.push(g); return g; } : () => cadeia) });
+      const g = { nome, tipo: '', fonte: '' };
+      Object.assign(g, { getHandlerFunction: () => g.nome, getEventType: () => g.tipo, getTriggerSourceId: () => g.fonte });
+      const tipos = { onFormSubmit: 'ON_FORM_SUBMIT', onEdit: 'ON_EDIT', onOpen: 'ON_OPEN', timeBased: 'CLOCK' };
+      const cadeia = new Proxy({}, { get: (_, k) => (k === 'create' ? () => { gatilhos.push(g); return g; }
+        : k === 'forSpreadsheet' ? id => { g.fonte = id; return cadeia; }
+          : (...args) => { if (tipos[k]) g.tipo = tipos[k]; return cadeia; }) });
       return cadeia;
     },
   },
@@ -337,7 +341,7 @@ const google = {
 
 const codigo = fs.readFileSync(path.join(raiz, 'planilha/FilosofosEmJogo.gs'), 'utf8');
 const ctx = vm.createContext(Object.assign({ console }, google));
-vm.runInContext(codigo + '\n;this.CONFIG = CONFIG; this.T = T; this.TC = TC;', ctx);
+vm.runInContext(codigo + '\n;this.CONFIG = CONFIG; this.T = T; this.TC = TC; this.TL = TL;', ctx);
 ctx.instalar();
 
 const p = propriedades;
@@ -581,6 +585,113 @@ ctx.adicionarConfrontosDeExemplo();   // de novo: não repete
 if (abaC.getDataRange().getValues().length - 1 !== 13) throw new Error('confrontos de exemplo repetidos');
 console.log('Ágora pela planilha: 6 cartas, 13 confrontos (12 de exemplo + 1 de dupla), 10 sínteses');
 
+// ------------------------------------------------------------------ Labirinto dos Sofistas pela planilha
+const fa = formularios[propriedades.FORM_A_ID];
+if (!fa) throw new Error('instalar não criou o formulário de argumentos');
+if (linhasPub(propriedades.ABA_PUB_FALACIAS) !== 24 || linhasPub(propriedades.ABA_PUB_ARGUMENTOS) !== 48) {
+  throw new Error('Labirinto público: ' + [linhasPub(propriedades.ABA_PUB_FALACIAS), linhasPub(propriedades.ABA_PUB_ARGUMENTOS)]);
+}
+['falacias_gid', 'argumentos_gid', 'form_argumentos', 'duelos_nivel3', 'labirinto_livre'].forEach(k => {
+  if (!abaPub(0).getDataRange().getValues().some(l => l[0] === k)) throw new Error('Config sem ' + k);
+});
+const camposA = JSON.parse(propriedades.CAMPOS_A);
+const porTituloA = t => 'entry.' + fa.itens.filter(i => i.titulo === t)[0].id;
+const TL = ctx.TL;
+const arg = {};
+arg[camposA.turma] = '3º A';
+arg[camposA.dupla] = '5';
+arg[camposA.falacia] = 'Apelo ao povo';
+arg[porTituloA(TL.argumento)] = 'Todo mundo no grupo da sala acha isso, então é verdade.';
+arg[porTituloA(TL.explicacao)] = 'Muita gente acreditar não torna verdade.';
+arg[porTituloA(TL.ia)] = 'Não';
+fa.responder(arg, new Date('2026-10-22T11:00:00Z'));
+ctx.atualizar();
+const abaA = gestao.abas.filter(a => String(a.id) === propriedades.ABA_ARGUMENTOS)[0];
+const cabA = abaA.getDataRange().getValues()[0];
+const linhaA = abaA.getDataRange().getValues().findIndex(l => l[cabA.indexOf(TL.argumento)] === 'Todo mundo no grupo da sala acha isso, então é verdade.') + 1;
+if (abaA.pegar(linhaA, cabA.indexOf('ID') + 1) !== 'A0049' || abaA.pegar(linhaA, cabA.indexOf('Status') + 1) !== 'Rascunho') throw new Error('argumento novo');
+abaA.pôr(linhaA, cabA.indexOf('Status') + 1, 'Validada');
+ctx.aoEditar({ range: { getSheet: () => abaA } });
+const ultimoA = abaPub(propriedades.ABA_PUB_ARGUMENTOS).getDataRange().getValues()[49];
+if (linhasPub(propriedades.ABA_PUB_ARGUMENTOS) !== 49 || ultimoA[0] !== 'apelo-ao-povo' || ultimoA[4] !== 'Dupla 5 · 3º A') throw new Error('argumento validado: ' + ultimoA);
+// falácia desativada sai da lista do formulário, do app e leva junto os argumentos dela
+const abaF = gestao.abas.filter(a => String(a.id) === propriedades.ABA_FALACIAS)[0];
+const linhaF = abaF.getDataRange().getValues().findIndex(l => l[0] === 'Meio-termo') + 1;
+abaF.pôr(linhaF, 5, 'Não');
+ctx.aoEditar({ range: { getSheet: () => abaF } });
+if (fa.itens.filter(i => i.titulo === TL.falacia)[0].escolhas.indexOf('Meio-termo') >= 0 || linhasPub(propriedades.ABA_PUB_FALACIAS) !== 23
+    || linhasPub(propriedades.ABA_PUB_ARGUMENTOS) !== 47) throw new Error('Meio-termo desativado continua');
+abaF.pôr(linhaF, 5, 'Sim');
+ctx.aoEditar({ range: { getSheet: () => abaF } });
+ctx.adicionarArgumentosDeExemplo();   // de novo: não repete
+if (abaA.getDataRange().getValues().length - 1 !== 49) throw new Error('argumentos de exemplo repetidos');
+console.log('Labirinto pela planilha: 24 falácias, 49 argumentos (48 de exemplo + 1 de dupla)');
+
+// ------------------------------------------------------------------ planilha Celulares
+const cel = planilhas[propriedades.CELULARES_ID];
+const fcel = formularios[propriedades.FORM_CEL_ID];
+if (!cel || !fcel) throw new Error('instalar não criou a planilha Celulares');
+const camposCel = JSON.parse(propriedades.CAMPOS_CEL);
+const registrar = (id, quando, extra) => {
+  const c = {};
+  const v = Object.assign({ celular: id, modelo: 'samsung SM-G780G', android: '13', versao: '1.4.0', turma: '2º A',
+    dupla: '1', estado: 'ativo' }, extra || {});
+  Object.keys(v).forEach(k => { c[camposCel[k]] = v[k]; });
+  fcel.responder(c, new Date(quando));
+  ctx.atualizarCelulares();
+};
+registrar('aaa111', '2026-10-22T10:00:00Z');
+registrar('bbb222', '2026-10-22T10:05:00Z', { modelo: 'motorola moto g(5s) plus', android: '8.1.0', turma: '3º B' });
+registrar('aaa111', '2026-10-22T11:00:00Z', { versao: '1.4.1' });
+const abaCel = cel.abas.filter(a => String(a.id) === propriedades.ABA_CELULARES)[0];
+const linhasCel = () => abaCel.getDataRange().getValues();
+if (!/^2 celulares registrados · 2 ativos · 0 desativados/.test(linhasCel()[1][0])) throw new Error('resumo: ' + linhasCel()[1][0]);
+const lAaa = () => linhasCel().findIndex(l => l[0] === 'aaa111') + 1;
+if (abaCel.pegar(lAaa(), 5) !== '1.4.1' || String(abaCel.pegar(lAaa(), 10)) !== '2' || abaCel.pegar(lAaa(), 2) !== 'Sim') throw new Error('linha do aaa111');
+const bloqueados = () => abaPub(0).getDataRange().getValues().filter(l => l[0] === 'bloqueado').map(l => l[1]);
+if (bloqueados().length) throw new Error('ninguém deveria estar bloqueado');
+if (!abaPub(0).getDataRange().getValues().some(l => l[0] === 'form_registro' && /formResponse$/.test(l[1]))) throw new Error('Config sem form_registro');
+// o professor desativa o aaa111 (e anota algo): a Config ganha "bloqueado"; um registro novo não desfaz
+abaCel.pôr(lAaa(), 2, 'Não');
+abaCel.pôr(lAaa(), 11, 'celular emprestado');
+ctx.aoEditarCelulares();
+if (bloqueados().join() !== 'aaa111') throw new Error('bloqueado: ' + bloqueados());
+registrar('aaa111', '2026-10-22T12:00:00Z', { estado: 'desativado' });
+if (abaCel.pegar(lAaa(), 2) !== 'Não' || abaCel.pegar(lAaa(), 11) !== 'celular emprestado' || bloqueados().join() !== 'aaa111') {
+  throw new Error('o registro desfez o Não do professor');
+}
+if (!/1 desativados/.test(linhasCel()[1][0])) throw new Error('resumo depois de desativar');
+abaCel.pôr(lAaa(), 2, 'Sim');
+ctx.aoEditarCelulares();
+if (bloqueados().length) throw new Error('reativar');
+// modo pendente: celular novo entra como Pendente; a Config publica os liberados
+ctx.CONFIG.celularesNovos = 'pendente';
+registrar('ccc333', '2026-10-22T12:30:00Z', { estado: 'pendente' });
+const lCcc = linhasCel().findIndex(l => l[0] === 'ccc333') + 1;
+if (abaCel.pegar(lCcc, 2) !== 'Pendente' || abaCel.pegar(lAaa(), 2) !== 'Sim') throw new Error('modo pendente: ' + abaCel.pegar(lCcc, 2));
+const cfgCel = () => abaPub(0).getDataRange().getValues();
+if (!cfgCel().some(l => l[0] === 'celulares_novos' && l[1] === 'pendente') || !cfgCel().some(l => l[0] === 'pendente' && l[1] === 'ccc333')
+    || !cfgCel().some(l => l[0] === 'liberado' && l[1] === 'aaa111')) throw new Error('Config do modo pendente');
+abaCel.pôr(lCcc, 2, 'Sim');
+ctx.aoEditarCelulares();
+if (!cfgCel().some(l => l[0] === 'liberado' && l[1] === 'ccc333') || cfgCel().some(l => l[0] === 'pendente')) throw new Error('liberar o pendente');
+ctx.CONFIG.celularesNovos = 'liberado';
+ctx.aoEditarCelulares();
+// versão mínima 1.4.3: os três celulares (1.4.0 e 1.4.1) ficam abaixo e entram em "bloqueado"
+ctx.CONFIG.versaoMinima = '1.4.3';
+ctx.aoEditarCelulares();
+if (bloqueados().join() !== 'aaa111,bbb222,ccc333' || !cfgCel().some(l => l[0] === 'versao_minima' && l[1] === '1.4.3')) {
+  throw new Error('versão mínima: ' + bloqueados());
+}
+if (!/3 com versão abaixo da 1.4.3/.test(linhasCel()[1][0])) throw new Error('resumo da versão: ' + linhasCel()[1][0]);
+registrar('bbb222', '2026-10-22T13:00:00Z', { versao: '1.4.3' });   // atualizou o app: sai da lista
+if (bloqueados().join() !== 'aaa111,ccc333') throw new Error('atualizado continua bloqueado: ' + bloqueados());
+ctx.CONFIG.versaoMinima = '';
+ctx.aoEditarCelulares();
+abaCel.pôr(lAaa(), 2, 'Não');   // fica desativado para o teste do app (config.csv)
+ctx.aoEditarCelulares();
+console.log('Celulares: registro, contagem, desativar e reativar ok');
+
 fs.mkdirSync(destino, { recursive: true });
 const aba = id => publica.abas.filter(a => String(a.id) === String(id))[0];
 fs.writeFileSync(path.join(destino, 'config.csv'), aba(0).csv());
@@ -589,6 +700,8 @@ fs.writeFileSync(path.join(destino, 'progresso.csv'), aba(p.ABA_PROGRESSO).csv()
 fs.writeFileSync(path.join(destino, 'cartas.csv'), aba(propriedades.ABA_PUB_CARTAS).csv());
 fs.writeFileSync(path.join(destino, 'confrontos.csv'), aba(propriedades.ABA_PUB_CONFRONTOS).csv());
 fs.writeFileSync(path.join(destino, 'sinteses.csv'), aba(propriedades.ABA_PUB_SINTESES).csv());
+fs.writeFileSync(path.join(destino, 'falacias.csv'), aba(propriedades.ABA_PUB_FALACIAS).csv());
+fs.writeFileSync(path.join(destino, 'argumentos.csv'), aba(propriedades.ABA_PUB_ARGUMENTOS).csv());
 const resumo = gestao.abas.filter(a => String(a.id) === p.ABA_RES_QUESTOES)[0];
 fs.writeFileSync(path.join(destino, 'resumo-questoes.csv'), resumo.csv());
 
@@ -615,7 +728,7 @@ respostaUi = { botao: 'OK', texto: ' zerar ' };
 ctx.zerarTudo();
 const arquivo = Object.values(planilhas).filter(x => /Arquivo/.test(x.nome))[0];
 if (!arquivo || Object.keys(planilhas).length !== antes + 1) throw new Error('sem arquivo');
-if (arquivo.abas.map(a => a.nome).join(',') !== 'Questões,Resultados,Confrontos' || arquivo.abas[0].getLastRow() !== qtdQuestoes) {
+if (arquivo.abas.map(a => a.nome).join(',') !== 'Questões,Resultados,Confrontos,Argumentos' || arquivo.abas[0].getLastRow() !== qtdQuestoes) {
   throw new Error('arquivo incompleto');
 }
 const sobra = abaQ.getDataRange().getValues().slice(1);
@@ -628,6 +741,43 @@ const porTrilha = {};
 noBanco().slice(1).forEach(t => { porTrilha[t] = (porTrilha[t] || 0) + 1; });
 if (JSON.stringify(porTrilha) !== JSON.stringify({ Kant: 6, Rousseau: 6, 'Byung-Chul Han': 6 })) throw new Error('banco depois de zerar: ' + JSON.stringify(porTrilha));
 if (abaC.getDataRange().getValues().length - 1 !== 12 || !fc.respostasApagadas) throw new Error('zerar tudo: confrontos');
+if (abaA.getDataRange().getValues().length - 1 !== 48 || !fa.respostasApagadas) throw new Error('zerar tudo: argumentos');
+
+// ------------------------------------------------------------------ atualizarInstalacao
+// uma instalação "antiga": sem Ágora, Labirinto e Celulares na planilha, sem um gatilho, e um exemplo em Rascunho
+['FORM_C_ID', 'FORM_A_ID', 'CELULARES_ID'].forEach(k => delete propriedades[k]);
+gatilhos.splice(gatilhos.findIndex(g => g.nome === 'aoEditar'), 1);
+const linhaEx2 = abaQ.getDataRange().getValues().findIndex(l => l[cabQ.indexOf('Observação do professor')] === 'Questão de teste (pode rejeitar)') + 1;
+abaQ.pôr(linhaEx2, cabQ.indexOf('Status') + 1, 'Rascunho');
+const qtdQ = abaQ.getLastRow();
+ctx.atualizarInstalacao();
+if (!propriedades.FORM_C_ID || !propriedades.FORM_A_ID || !propriedades.CELULARES_ID) throw new Error('atualizarInstalacao não criou as partes');
+if (!gatilhos.some(g => g.nome === 'aoEditar' && g.tipo === 'ON_EDIT')) throw new Error('atualizarInstalacao não recriou o gatilho');
+if (abaQ.pegar(linhaEx2, cabQ.indexOf('Status') + 1) !== 'Validada') throw new Error('atualizarInstalacao não consertou o exemplo');
+if (abaQ.getLastRow() !== qtdQ) throw new Error('atualizarInstalacao mandou questões de novo');
+const antesDeRepetir = [Object.keys(planilhas).length, Object.keys(formularios).length, gatilhos.length];
+ctx.atualizarInstalacao();
+if ([Object.keys(planilhas).length, Object.keys(formularios).length, gatilhos.length].join() !== antesDeRepetir.join()) {
+  throw new Error('atualizarInstalacao duplicou algo: ' + antesDeRepetir + ' → ' + [Object.keys(planilhas).length, Object.keys(formularios).length, gatilhos.length]);
+}
+console.log('atualizarInstalacao: cria o que falta, conserta exemplos, recria gatilhos e não duplica');
+
+// quem instalou antes da planilha Celulares: adicionarCelulares; de novo, não duplica
+['CELULARES_ID', 'FORM_CEL_ID', 'ABA_CELULARES', 'ABA_REGISTROS', 'CAMPOS_CEL'].forEach(k => delete propriedades[k]);
+ctx.adicionarCelulares();
+const qtdPlanilhas = Object.keys(planilhas).length;
+ctx.adicionarCelulares();
+if (!propriedades.CELULARES_ID || planilhas[propriedades.CELULARES_ID] === cel || Object.keys(planilhas).length !== qtdPlanilhas) {
+  throw new Error('adicionarCelulares');
+}
+
+// quem instalou antes do Labirinto pela planilha: adicionarLabirinto; de novo, não duplica
+['FORM_A_ID', 'ABA_ARGUMENTOS', 'ABA_FALACIAS', 'ABA_PUB_FALACIAS', 'ABA_PUB_ARGUMENTOS', 'CAMPOS_A'].forEach(k => delete propriedades[k]);
+ctx.adicionarLabirinto();
+ctx.adicionarLabirinto();
+if (!formularios[propriedades.FORM_A_ID] || formularios[propriedades.FORM_A_ID] === fa || linhasPub(propriedades.ABA_PUB_ARGUMENTOS) !== 48) {
+  throw new Error('adicionarLabirinto');
+}
 console.log('Zerar a pontuação e zerar tudo: ok (arquivo "' + arquivo.nome + '")');
 
 // quem instalou antes da Ágora pela planilha: adicionarAgora cria o formulário e as abas; de novo, não duplica

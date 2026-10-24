@@ -17,6 +17,7 @@ import java.util.Set;
 public class RedeActivity extends Activity {
 
     public static final String EXTRA_NOME1 = "nome1", EXTRA_NOME2 = "nome2";
+    private int nivel;
 
     private int assentos = 2;
     private Button dois, quatro;
@@ -40,7 +41,10 @@ public class RedeActivity extends Activity {
         raiz.addView(rolagem, new LinearLayout.LayoutParams(-1, -1));
         setContentView(raiz);
 
-        corpo.addView(Ui.rotulo(this, "Ágora · Duelo de Ideias", R.color.texto_suave));
+        nivel = getIntent().getIntExtra(DueloActivity.EXTRA_NIVEL, 2);
+        corpo.addView(Ui.rotulo(this, nivel == 4 ? "Escola de Atenas · nível 4"
+                : nivel == 3 ? "Labirinto dos Sofistas · nível 3" : "Ágora · nível 2",
+                R.color.texto_suave));
         TextView titulo = Ui.titulo(this, 26, "Duelo em rede");
         titulo.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 6));
         corpo.addView(titulo);
@@ -77,7 +81,8 @@ public class RedeActivity extends Activity {
         dois.setOnClickListener(v -> modo(2));
         quatro.setOnClickListener(v -> modo(4));
         modo(2);
-        criarB.setOnClickListener(v -> startActivity(new Intent(this, PartidaActivity.class)
+        criarB.setOnClickListener(v -> startActivity(new Intent(this, nivel == 4 ? RpgRedeActivity.class : PartidaActivity.class)
+                .putExtra(DueloActivity.EXTRA_NIVEL, nivel)
                 .putExtra(PartidaActivity.EXTRA_ANFITRIAO, true)
                 .putExtra(PartidaActivity.EXTRA_ASSENTOS, assentos)
                 .putExtra(PartidaActivity.EXTRA_NOME1, nome(EXTRA_NOME1, "Dupla 1"))
@@ -164,6 +169,8 @@ public class RedeActivity extends Activity {
     }
 
     private void entrarEm(String host) {
-        startActivity(new Intent(this, PartidaActivity.class).putExtra(PartidaActivity.EXTRA_HOST, host));
+        startActivity(new Intent(this, nivel == 4 ? RpgRedeActivity.class : PartidaActivity.class)
+                .putExtra(PartidaActivity.EXTRA_HOST, host)
+                .putExtra(DueloActivity.EXTRA_NIVEL, nivel));
     }
 }

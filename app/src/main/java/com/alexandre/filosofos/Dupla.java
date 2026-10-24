@@ -19,6 +19,12 @@ public final class Dupla {
     public final Map<String, int[]> conceitos = new HashMap<>();
     /** id da questão → true se acertou de primeira da última vez */
     public final Map<String, Boolean> historico = new HashMap<>();
+    /** duelos concluídos na Ágora (nível 2) com esta dupla neste celular: liberam o Labirinto */
+    public int duelosAgora;
+    /** duelos concluídos no Labirinto (nível 3): liberam a Escola de Atenas */
+    public int duelosLabirinto;
+    /** Escola de Atenas: adversários já vencidos na campanha, em ordem */
+    public int rpgCampanha;
 
     public Dupla(String turma, int numero) {
         this.turma = turma;
@@ -85,6 +91,9 @@ public final class Dupla {
             }
             o.put("conceitos", c);
             o.put("historico", new JSONObject(historico));
+            o.put("duelosAgora", duelosAgora);
+            o.put("duelosLabirinto", duelosLabirinto);
+            o.put("rpgCampanha", rpgCampanha);
             return o.toString();
         } catch (JSONException e) {
             throw new IllegalStateException(e);
@@ -117,6 +126,9 @@ public final class Dupla {
                     }
                 }
             }
+            d.duelosAgora = o.optInt("duelosAgora");
+            d.duelosLabirinto = o.optInt("duelosLabirinto");
+            d.rpgCampanha = o.optInt("rpgCampanha");
             JSONObject h = o.optJSONObject("historico");
             if (h != null) {
                 for (Iterator<String> it = h.keys(); it.hasNext(); ) {

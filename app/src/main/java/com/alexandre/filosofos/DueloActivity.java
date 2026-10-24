@@ -20,6 +20,10 @@ import java.util.Random;
 public class DueloActivity extends Activity {
 
     public static final String EXTRA_NOME1 = "nome1", EXTRA_NOME2 = "nome2";
+    /** 2 = Ágora (filósofos), 3 = Labirinto dos Sofistas (falácias) */
+    public static final String EXTRA_NIVEL = "nivel";
+    private int nivel;
+    private boolean contado;
 
     private enum Tela { PASSAR, ESCOLHER, MESA, PERGUNTA, RESPOSTA, RESULTADO, FIM }
 
@@ -36,16 +40,31 @@ public class DueloActivity extends Activity {
     private LinearLayout corpo, botoes;
     private ScrollView rolagem;
 
-    /** O baralho da Ágora: o da turma (planilha) ou, sem ele, o que vem no app. */
-    static Baralho carregar(Context c) {
-        return new Dados(c).baralho();
+    /** O baralho do nível: o da turma (planilha) ou, sem ele, o que vem no app. */
+    static Baralho carregar(Context c, int nivel) {
+        return new Dados(c).baralho(nivel);
+    }
+
+    /**
+     * Duelo concluído: conta para a dupla deste celular. Os da Ágora (nível 2) liberam o Labirinto; os do
+     * Labirinto (nível 3) liberam a Escola de Atenas.
+     */
+    static void contarDuelo(Context c, int nivel) {
+        Dados d = new Dados(c);
+        d.carregar();
+        if (d.numeroDupla() == 0) return;
+        Dupla dupla = d.dupla();
+        if (nivel == 3) dupla.duelosLabirinto++;
+        else dupla.duelosAgora++;
+        d.salvar(dupla);
     }
 
     @Override
     protected void onCreate(Bundle salvo) {
         super.onCreate(salvo);
         String n1 = getIntent().getStringExtra(EXTRA_NOME1), n2 = getIntent().getStringExtra(EXTRA_NOME2);
-        Baralho b = carregar(this);
+        nivel = getIntent().getIntExtra(EXTRA_NIVEL, 2);
+        Baralho b = carregar(this, nivel);
         if (b.cartas.size() < 2) {
             finish();
             return;
@@ -146,7 +165,10 @@ public class DueloActivity extends Activity {
         cabecalho();
         corpo.addView(nomeDupla(vez, 22));
         TextView t = Ui.texto(this, 15, R.color.texto_suave);
-        t.setText("Escolham a tese que vão defender nesta rodada.");
+        t.setText(duelo.baralho.falacias
+                ? "Escolham a falácia que vão usar: a outra dupla vai receber um argumento com ela e precisa "
+                + "desmascará-la. Escolham uma difícil de reconhecer!"
+                : "Escolham a tese que vão defender nesta rodada.");
         t.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 12));
         corpo.addView(t);
         for (Baralho.Carta c : duelo.maos.get(vez)) {
@@ -168,7 +190,9 @@ public class DueloActivity extends Activity {
                 duelo.revelar();
                 feitas = 0;
                 vez = duelo.primeira();
-                tela = Tela.MESA;
+                // no Labirinto, as cartas só aparecem no resultado: elas são a resposta
+                tela = duelo.baralho.falacias ? Tela.PERGUNTA : Tela.MESA;
+                alternativa = -1;
             }
             mostrar();
         });
@@ -213,7 +237,8 @@ public class DueloActivity extends Activity {
         Baralho.Pergunta p = duelo.perguntas[vez];
         corpo.addView(nomeDupla(vez, 20));
         TextView quem = Ui.texto(this, 14, R.color.texto_suave);
-        quem.setText(duelo.escolhidas[vez].filosofo + " contra " + duelo.escolhidas[1 - vez].filosofo
+        quem.setText(duelo.baralho.falacias ? "Desmascarem o truque de " + duelo.nomes[1 - vez]
+                : duelo.escolhidas[vez].filosofo + " contra " + duelo.escolhidas[1 - vez].filosofo
                 + (p.objecao ? " · objeção" : " · defesa da tese"));
         quem.setPadding(0, 0, 0, Ui.dp(this, 10));
         corpo.addView(quem);
@@ -269,9 +294,10 @@ public class DueloActivity extends Activity {
         TextView pts = Ui.texto(this, 16, R.color.laranja);
         pts.setTypeface(Typeface.DEFAULT_BOLD);
         pts.setPadding(0, Ui.dp(this, 10), 0, 0);
-        int ganhos = duelo.pontos(vez);
-        pts.setText(ganhos == 0 ? "0 ponto" : "+" + ganhos + " pontos"
-                + (duelo.vantagem(vez) ? " (com a vantagem)" : ""));
+        int ganhos = duelo.pontosDoAcerto(vez);
+        pts.setText(ganhos == 0 ? (duelo.baralho.falacias ? "0 ponto: o truque de " + duelo.nomes[1 - vez]
+                + " funcionou (+" + Duelo.PONTOS_ENGANO + " para eles)" : "0 ponto")
+                : "+" + ganhos + " pontos" + (duelo.vantagem(vez) ? " (com a vantagem)" : ""));
         c.addView(pts);
         corpo.addView(c);
 
@@ -345,13 +371,17 @@ public class DueloActivity extends Activity {
 
     private void fim() {
         int v = duelo.vencedor();
+        if (!contado) {
+            contado = true;
+            contarDuelo(this, nivel);
+        }
         corpo.addView(Ui.rotulo(this, "Fim do duelo", R.color.texto_suave));
         TextView t;
         if (v >= 0) {
             t = Ui.titulo(this, 28, duelo.nomes[v] + " venceu o duelo!");
             t.setTextColor(getColor(cor(v)));
         } else {
-            t = Ui.titulo(this, 28, "Empate na ágora");
+            t = Ui.titulo(this, 28, duelo.baralho.falacias ? "Empate no labirinto" : "Empate na ágora");
         }
         t.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 12));
         corpo.addView(t);
@@ -372,7 +402,10 @@ public class DueloActivity extends Activity {
         corpo.addView(c);
 
         TextView m = Ui.texto(this, 15, R.color.texto_suave);
-        m.setText(v >= 0 ? "Venceu quem argumentou melhor, não o filósofo mais forte. Troquem as cartas e "
+        m.setText(duelo.baralho.falacias
+                ? (v >= 0 ? "Venceu quem desmascarou mais truques. Cada duelo sorteia falácias diferentes: joguem de "
+                + "novo." : "Nenhuma dupla caiu mais que a outra nos truques dos sofistas.")
+                : v >= 0 ? "Venceu quem argumentou melhor, não o filósofo mais forte. Troquem as cartas e "
                 + "tentem de novo: cada duelo sorteia mãos diferentes."
                 : "Nenhuma tese derrotou a outra. Na filosofia, um bom debate termina com uma pergunta melhor.");
         m.setPadding(0, Ui.dp(this, 4), 0, 0);
