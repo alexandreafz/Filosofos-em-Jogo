@@ -627,6 +627,16 @@ pasta de lá fica como registro, e o app Ágora separado pode ser desinstalado d
   conquistas, Ágora, Labirinto dos Sofistas e o RPG Escola de Atenas) e revisão de questões." A linha do Jesus
   continua com "desenvolvimento da mecânica das trilhas". Instalado no SM-G780G.
 
+- **25/10/2026** — **Versão 1.6.6 guardada** (pedido do professor: "guarde o que tem hoje para caso eu queira
+  voltar atrás"): commit com a marca **`v1.6.6`** (`git checkout v1.6.6`), o APK
+  `dist/filosofos-em-jogo-1.6.6.apk` e a cópia
+  `~/Android/AndroidStudioProjects/Filosofos-em-Jogo-backups/filosofos-em-jogo-1.6.6.tar.gz`.
+- **25/10/2026** — App **1.6.7**: créditos do Sobre (e do rodapé do guia) com o texto do professor, grafia corrigida.
+  - **Alexandre:** "Criação do jogo, mecânicas, criação e revisão de questões."
+  - **Jesus:** "Ideia do aplicativo, desenvolvimento de mecânicas, criação e revisão de questões. Produto
+    educacional da sua pesquisa de mestrado."
+  - Instalado no SM-G780G em 25/10 (autorizado pelo user).
+
 ## Onde parou / pendências
 
 **Estado em 24/10/2026:**

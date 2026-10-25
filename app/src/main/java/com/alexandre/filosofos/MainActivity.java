@@ -687,10 +687,9 @@ public class MainActivity extends Activity {
         t.setText(Ui.marcacao("**Filósofos em Jogo**" + (versao.isEmpty() ? "" : " · versão " + versao)
                 + "\nRevisão cooperativa de Filosofia, em dupla.\n\n"
                 + "**Alexandre Ferreira** · ab4kzcmju@mozmail.com\n"
-                + "Criação do jogo (mecânicas, questões, conquistas, Ágora, Labirinto dos Sofistas e o "
-                + "RPG Escola de Atenas) e revisão de questões.\n\n"
+                + "Criação do jogo, mecânicas, criação e revisão de questões.\n\n"
                 + "**Jesus Pearce** · jesuspearce55@gmail.com\n"
-                + "Ideia do aplicativo, desenvolvimento da mecânica das trilhas, criação e revisão de questões. "
+                + "Ideia do aplicativo, desenvolvimento de mecânicas, criação e revisão de questões. "
                 + "Produto educacional da sua pesquisa de mestrado.\n\n"
                 + "**Licença**\nCreative Commons Atribuição-NãoComercial (CC BY-NC): pode ser copiado, "
                 + "adaptado e compartilhado, com crédito aos autores e sem fins comerciais.\n\n"
