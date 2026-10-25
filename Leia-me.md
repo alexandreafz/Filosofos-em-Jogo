@@ -637,6 +637,14 @@ pasta de lá fica como registro, e o app Ágora separado pode ser desinstalado d
     educacional da sua pesquisa de mestrado."
   - Instalado no SM-G780G em 25/10 (autorizado pelo user).
 
+- **25/10/2026** — Combinado com o professor: **cada mudança vai para o git** (commit + marca `vX.Y.Z` da versão),
+  sem esperar o pedido, e os APKs antigos ficam em `dist/`. Marcas: `v1.2.2`, `v1.6.2`, `v1.6.6`, `v1.6.7`
+  em diante. As versões 1.3 a 1.6.1 entraram juntas no commit "Modo RPG, Labirinto…" e não têm marca própria.
+  Ver com `git log --oneline --decorate`; voltar com `git checkout vX.Y.Z`. Os APKs 1.4.4, 1.6.3, 1.6.4 e 1.6.5
+  foram apagados de `dist/` antes desse combinado.
+- **25/10/2026** — App **1.6.8**: créditos do Alexandre com "Criação do jogo, desenvolvimento de mecânicas,
+  criação e revisão de questões." (antes só "mecânicas"). Rodapé do guia igual. Instalado no SM-G780G.
+
 ## Onde parou / pendências
 
 **Estado em 24/10/2026:**

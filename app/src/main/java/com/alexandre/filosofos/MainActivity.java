@@ -687,7 +687,7 @@ public class MainActivity extends Activity {
         t.setText(Ui.marcacao("**Filósofos em Jogo**" + (versao.isEmpty() ? "" : " · versão " + versao)
                 + "\nRevisão cooperativa de Filosofia, em dupla.\n\n"
                 + "**Alexandre Ferreira** · ab4kzcmju@mozmail.com\n"
-                + "Criação do jogo, mecânicas, criação e revisão de questões.\n\n"
+                + "Criação do jogo, desenvolvimento de mecânicas, criação e revisão de questões.\n\n"
                 + "**Jesus Pearce** · jesuspearce55@gmail.com\n"
                 + "Ideia do aplicativo, desenvolvimento de mecânicas, criação e revisão de questões. "
                 + "Produto educacional da sua pesquisa de mestrado.\n\n"
