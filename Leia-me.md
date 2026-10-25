@@ -605,6 +605,28 @@ pasta de lá fica como registro, e o app Ágora separado pode ser desinstalado d
     trouxe algo novo (`Dados.assinatura`) ou se o celular foi desativado.
   - Instalado no SM-G780G (autorizado pelo user).
 
+- **24/10/2026** — App **1.6.3**: créditos do ⋮ › Sobre (e rodapé do guia), Alexandre primeiro (pedido do
+  professor).
+  - **Alexandre Ferreira:** idealização de todos os níveis do jogo e das suas mecânicas (patentes,
+    conquistas e insígnias, Ágora, Labirinto dos Sofistas, RPG Escola de Atenas e duelos em rede) e
+    desenvolvimento do jogo; criação e revisão das questões. Versão **1.6.4**, que substituiu a 1.6.3
+    ("idealizei todos os níveis").
+  - **Jesus Pearce:** ideia do aplicativo e da mecânica das trilhas (cooperativo, dicas, missão);
+    criação e revisão das questões; produto educacional da sua pesquisa de mestrado.
+  - Instalado no SM-G780G.
+
+- **24/10/2026** — App **1.6.5**: a pedido do professor, o Sobre voltou **exatamente** ao texto da 1.6.2, só com o
+  acréscimo, na linha do Jesus, de "desenvolvimento da mecânica das trilhas". Alexandre: "Criação do jogo
+  (mecânicas, trilhas, questões, conquistas, Ágora, Labirinto dos Sofistas e o RPG Escola de Atenas) e revisão de
+  questões." Jesus: "Ideia do aplicativo, desenvolvimento da mecânica das trilhas, criação e revisão de questões.
+  Produto educacional da sua pesquisa de mestrado." O rodapé do guia ficou igual. Os textos da 1.6.3 e da 1.6.4
+  foram descartados. Instalado no SM-G780G.
+
+- **24/10/2026** — App **1.6.6**: no Sobre (e no rodapé do guia), a palavra "trilhas" saiu da linha do Alexandre
+  (pedido do professor: "as trilhas não fui eu quem criou"). Ficou: "Criação do jogo (mecânicas, questões,
+  conquistas, Ágora, Labirinto dos Sofistas e o RPG Escola de Atenas) e revisão de questões." A linha do Jesus
+  continua com "desenvolvimento da mecânica das trilhas". Instalado no SM-G780G.
+
 ## Onde parou / pendências
 
 **Estado em 24/10/2026:**
