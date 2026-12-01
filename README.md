@@ -234,12 +234,6 @@ Se o script `.gs` mudou, cole a versão nova no Apps Script e execute `atualizar
   uma API oficial.
 - A planilha pública (com os gabaritos das questões validadas) pode ser lida por quem tiver o link.
 
-## ☕ Apoie o projeto
-
-Se o Filósofos em Jogo te ajudou, considere me pagar um café:
-
-<a href="https://buymeacoffee.com/alexandreafz"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Me pague um café" height="60" width="217"></a>
-
 ## Autores e licença
 
 Feito por:
