@@ -22,8 +22,6 @@ Níveis do jogo: **1 · Trilhas** (questões por conceito), **2 · Ágora** (due
 **3 · Labirinto dos Sofistas** (duelo de falácias) e **4 · Escola de Atenas** (RPG por turnos com
 os filósofos antigos).
 
-📜 **Licença:** [CC BY-NC 4.0](#licença) — pode usar, copiar e adaptar, citando os autores e sem fins comerciais.
-
 📘 **Manual do professor:** [`guia-do-professor.pdf`](guia-do-professor.pdf) (planilhas, script,
 tarefas do dia a dia, problemas comuns e glossário).
 
@@ -242,33 +240,19 @@ Se o Filósofos em Jogo te ajudou, considere me pagar um café:
 
 <a href="https://buymeacoffee.com/alexandreafz"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Me pague um café" height="60" width="217"></a>
 
-## Créditos
+## Autores e licença
 
-### Autores
+Feito por:
 
 - **Alexandre Ferreira:** criação do jogo, desenvolvimento de mecânicas, criação e revisão de
-  questões.
+  questões — <https://github.com/alexandreafz/alexandreafz>.
 - **Jesus Pearce:** ideia do aplicativo, desenvolvimento de mecânicas, criação e revisão de
   questões.
 
 Os créditos também aparecem no app, em **⋮ › Sobre**.
 
-### Cartas de falácias
+Distribuído sob a [Licença Creative Commons Atribuição-NãoComercial 4.0 (CC BY-NC 4.0)](LICENSE):
+pode usar, copiar e adaptar, citando os autores e sem fins comerciais.
 
-As cartas de falácias vêm do projeto [Your Logical Fallacy Is](https://yourlogicalfallacyis.com)
-(licença CC BY-NC). As definições, as explicações e os argumentos foram reescritos para a escola.
-
-## Licença
-
-**Filósofos em Jogo** © Alexandre Ferreira e Jesus Pearce, licenciado sob
-[Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br).
-
-Você pode **compartilhar** (copiar e redistribuir) e **adaptar** (modificar e criar a partir do
-jogo), desde que:
-
-- **Atribuição:** dê o crédito aos autores, inclua o link da licença e indique se fez mudanças;
-- **NãoComercial:** não use o jogo para fins comerciais.
-
-O mesmo vale para o código, o app, o script da planilha, os textos e o manual. As cartas de
-falácias seguem a licença do projeto de origem (veja [Cartas de falácias](#cartas-de-falácias)).
-
+*As cartas de falácias vêm do projeto [Your Logical Fallacy Is](https://yourlogicalfallacyis.com)
+(licença CC BY-NC). As definições, as explicações e os argumentos foram reescritos para a escola.*
