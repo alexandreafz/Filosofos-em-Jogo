@@ -255,6 +255,7 @@ Feito por:
 
 - **Alexandre Ferreira:** criação do jogo, desenvolvimento de mecânicas, criação e revisão de
   questões — <https://github.com/alexandreafz/alexandreafz>.
+  Contato: [ab4kzcmju@mozmail.com](mailto:ab4kzcmju@mozmail.com).
 - **Jesus Pearce:** ideia do aplicativo, desenvolvimento de mecânicas, criação e revisão de
   questões.
 
