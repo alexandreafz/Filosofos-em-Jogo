@@ -3,7 +3,22 @@
 Jogo Android de revisão de Filosofia, **cooperativo em dupla** (uma dupla por celular). As questões
 são escritas pelos alunos num **Google Formulário**, validadas pelo professor numa **Planilha
 Google** e baixadas pelo app. Ao fim de cada sessão, o app envia o placar para a planilha.
-Não há servidor próprio nem custo.
+
+### Por que formulários e planilhas do Google?
+
+Para **não precisar pagar um servidor de rede**. Um jogo assim normalmente precisaria de um
+servidor na internet, com banco de dados, para receber as questões, guardar os pontos e entregar
+tudo aos celulares. Isso custa uma mensalidade, exige alguém para manter o servidor no ar e pesa
+no orçamento de uma escola pública.
+
+Com o Google, esse trabalho fica com ferramentas **gratuitas** que o professor já conhece:
+
+- o **Formulário** recebe as questões dos alunos e os resultados enviados pelo app;
+- a **Planilha** guarda tudo e é onde o professor valida as questões;
+- o **Apps Script**, que roda de graça na conta do professor, publica as questões validadas numa
+  planilha pública, de onde o app as baixa.
+
+Assim, o jogo funciona **sem servidor próprio e sem custo**, só com uma conta Google.
 
 ```
 Alunos ──► Formulário "Criar questão" ──► Planilha Gestão (aba Questões)
