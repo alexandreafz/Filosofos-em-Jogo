@@ -688,7 +688,7 @@ public class MainActivity extends Activity {
                 + "\nRevisão cooperativa de Filosofia, em dupla.\n\n"
                 + "**Alexandre Ferreira** · ab4kzcmju@mozmail.com\n"
                 + "Criação do jogo, desenvolvimento de mecânicas, criação e revisão de questões.\n\n"
-                + "**Jesus Pearce** · jesuspearce55@gmail.com\n"
+                + "**Jesus Pearce** (idealizador) · jesuspearce55@gmail.com\n"
                 + "Ideia do aplicativo, desenvolvimento de mecânicas, criação e revisão de questões. "
                 + "Produto educacional da sua pesquisa de mestrado.\n\n"
                 + "**Licença**\nCreative Commons Atribuição-NãoComercial (CC BY-NC): pode ser copiado, "
