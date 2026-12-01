@@ -228,8 +228,16 @@ Se o script `.gs` mudou, cole a versão nova no Apps Script e execute `atualizar
 
 ## Créditos
 
-**Alexandre Ferreira**: criação do jogo, desenvolvimento de mecânicas, criação e revisão de
-questões. **Jesus Pearce**: ideia do aplicativo, desenvolvimento de mecânicas, criação e revisão de
-questões (veja **⋮ › Sobre** no app). As cartas de falácias vêm do projeto
-[Your Logical Fallacy Is](https://yourlogicalfallacyis.com) (licença CC BY-NC); definições,
-explicações e argumentos foram reescritos para a escola.
+### Autores
+
+- **Alexandre Ferreira:** criação do jogo, desenvolvimento de mecânicas, criação e revisão de
+  questões.
+- **Jesus Pearce:** ideia do aplicativo, desenvolvimento de mecânicas, criação e revisão de
+  questões.
+
+Os créditos também aparecem no app, em **⋮ › Sobre**.
+
+### Cartas de falácias
+
+As cartas de falácias vêm do projeto [Your Logical Fallacy Is](https://yourlogicalfallacyis.com)
+(licença CC BY-NC). As definições, as explicações e os argumentos foram reescritos para a escola.
