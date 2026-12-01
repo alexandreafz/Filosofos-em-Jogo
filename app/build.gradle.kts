@@ -12,8 +12,8 @@ android {
         applicationId = "com.alexandre.filosofos"
         minSdk = 26
         targetSdk = 35
-        versionCode = 31
-        versionName = "1.6.9"
+        versionCode = 32
+        versionName = "1.6.10"
     }
 
     signingConfigs {
