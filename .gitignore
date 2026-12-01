@@ -7,3 +7,14 @@ local.properties
 keystore/
 dist/
 __pycache__/
+
+# fica só no computador do professor (não vai para o GitHub)
+*.odt
+ferramentas/enem/
+questoes-enem-por-periodo.pdf
+Leia-me.md
+resumos.txt
+ideias.txt
+limites.txt
+filosofos-em-jogo-telas-do-quiz-mockup-.pdf
+resumo_produto_educacional_filosofos_em_jogo.pdf
