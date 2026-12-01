@@ -27,6 +27,14 @@ os filósofos antigos).
 📘 **Manual do professor:** [`guia-do-professor.pdf`](guia-do-professor.pdf) (planilhas, script,
 tarefas do dia a dia, problemas comuns e glossário).
 
+## Telas do jogo
+
+<table>
+<tr><td align="center"><img src="docs/telas/01-inicio.jpg" width="200" alt="Tela inicial: título e trilhas"><br><sub>Tela inicial: título e trilhas</sub></td><td align="center"><img src="docs/telas/02-questao.jpg" width="200" alt="Questão da trilha"><br><sub>Questão da trilha</sub></td><td align="center"><img src="docs/telas/03-missao.jpg" width="200" alt="O erro virou uma missão"><br><sub>O erro virou uma missão</sub></td><td align="center"><img src="docs/telas/04-banco.jpg" width="200" alt="Banco de questões da turma"><br><sub>Banco de questões da turma</sub></td></tr>
+<tr><td align="center"><img src="docs/telas/05-conquistas.jpg" width="200" alt="Conquistas da dupla"><br><sub>Conquistas da dupla</sub></td><td align="center"><img src="docs/telas/06-niveis.jpg" width="200" alt="Níveis 2, 3 e 4"><br><sub>Níveis 2, 3 e 4</sub></td><td align="center"><img src="docs/telas/07-agora-cartas.jpg" width="200" alt="Ágora: escolher a tese"><br><sub>Ágora: escolher a tese</sub></td><td align="center"><img src="docs/telas/08-agora-objecao.jpg" width="200" alt="Ágora: a objeção"><br><sub>Ágora: a objeção</sub></td></tr>
+<tr><td align="center"><img src="docs/telas/09-falacias.jpg" width="200" alt="Labirinto: as falácias"><br><sub>Labirinto: as falácias</sub></td><td align="center"><img src="docs/telas/10-labirinto-desmascarar.jpg" width="200" alt="Labirinto: desmascarar o truque"><br><sub>Labirinto: desmascarar o truque</sub></td><td align="center"><img src="docs/telas/11-rpg-pergunta.jpg" width="200" alt="Escola de Atenas: ataque especial"><br><sub>Escola de Atenas: ataque especial</sub></td></tr>
+</table>
+
 ---
 
 ## Sumário
@@ -227,6 +235,12 @@ Se o script `.gs` mudou, cole a versão nova no Apps Script e execute `atualizar
 - O envio de resultados usa o endereço `formResponse` do Google Forms. Funciona há anos, mas não é
   uma API oficial.
 - A planilha pública (com os gabaritos das questões validadas) pode ser lida por quem tiver o link.
+
+## ☕ Apoie o projeto
+
+Se o Filósofos em Jogo te ajudou, considere me pagar um café:
+
+<a href="https://buymeacoffee.com/alexandreafz"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Me pague um café" height="60" width="217"></a>
 
 ## Créditos
 
